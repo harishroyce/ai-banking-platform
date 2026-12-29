@@ -503,6 +503,15 @@ renderAll();
  </div>
 </section>
 `);
+ document.querySelector(".nav").insertAdjacentHTML(
+ "beforeend",
+ '<button onclick="showPage(\'emi\',this)">◉ EMI Calculator</button>'
+);
+
+document.querySelector(".mobile-nav").insertAdjacentHTML(
+ "beforeend",
+ '<button onclick="showPage(\'emi\')">◉<br>EMI</button>'
+);
 </script>
 </body>
 </html>
