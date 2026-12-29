@@ -847,6 +847,74 @@ function runBankingIntelligence(){
   <div id="gfEligibilityResult" style="margin-top:18px"></div>
  </div>
 `);
+ function saveOfficerReview(){
+ const ref=document.getElementById("gfReviewRef").value.trim();
+ const note=document.getElementById("gfReviewNote").value.trim();
+ const decision=document.getElementById("gfReviewDecision").value;
+ const output=document.getElementById("gfReviewResult");
+
+ if(!ref||!note){
+  output.textContent="Enter a loan reference and review note.";
+  return;
+ }
+
+ const reviews=JSON.parse(localStorage.getItem("gf_reviews")||"[]");
+ reviews.push({
+  ref,
+  note,
+  decision,
+  date:new Date().toLocaleString("en-IN")
+ });
+ localStorage.setItem("gf_reviews",JSON.stringify(reviews));
+
+ output.textContent="Demo review saved successfully.";
+ document.getElementById("gfReviewNote").value="";
+ renderOfficerHistory();
+}
+
+function renderOfficerHistory(){
+ const area=document.getElementById("gfOfficerHistory");
+ if(!area)return;
+
+ const reviews=JSON.parse(localStorage.getItem("gf_reviews")||"[]");
+ area.innerHTML=reviews.slice().reverse().map(r=>`
+  <div style="padding:12px;border-bottom:1px solid #444">
+   <b>${safe(r.ref)}</b> — ${safe(r.decision)}
+   <p>${safe(r.note)}</p>
+   <small>${safe(r.date)}</small>
+  </div>
+ `).join("")||"No demo reviews recorded.";
+}
+ document.getElementById("reports").insertAdjacentHTML("afterbegin",`
+ <div class="card" style="margin-bottom:18px">
+  <h3 style="color:#a78bfa">✧ Officer Review Workspace</h3>
+  <p class="metric-label">Internal demonstration review</p>
+
+  <label>Loan Reference</label>
+  <input id="gfReviewRef" placeholder="Example: GF-1001">
+
+  <label>Review Notes</label>
+  <textarea id="gfReviewNote" placeholder="Enter fictional review notes"></textarea>
+
+  <label>Review Outcome</label>
+  <select id="gfReviewDecision">
+   <option>Pending Review</option>
+   <option>Further Information Required</option>
+   <option>Demo Approved</option>
+   <option>Demo Declined</option>
+  </select>
+
+  <button class="action" onclick="saveOfficerReview()">
+   Save Review
+  </button>
+
+  <p id="gfReviewResult"></p>
+
+  <h3>Review Activity Timeline</h3>
+  <div id="gfOfficerHistory"></div>
+ </div>
+`);
+renderOfficerHistory();
 </script>
 </body>
 </html>
