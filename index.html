@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050807">
+<title>GRAMFIN AI | Banking Intelligence</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#050807;color:#f2f5f3;min-height:100vh}
+:root{--green:#00dc91;--panel:#101714;--muted:#8b9991;--line:#202c26}
+header{padding:20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);position:sticky;top:0;background:#050807;z-index:5}
+.logo{font-size:20px;font-weight:800;letter-spacing:1px}
+.logo span{color:var(--green)}
+.tag{font-size:11px;color:var(--green);border:1px solid #126c4b;padding:6px 9px;border-radius:20px}
+main{max-width:1000px;margin:auto;padding:20px 16px 100px}
+h1{font-size:27px;margin:12px 0 8px}
+.sub{color:var(--muted);font-size:13px;line-height:1.6}
+.section{margin-top:26px}
+.section-title{font-size:17px;margin-bottom:14px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);padding:17px;border-radius:15px}
+.stat-label{color:var(--muted);font-size:12px}
+.stat-value{font-size:24px;font-weight:700;margin-top:10px}
+.green{color:var(--green)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.action{background:#101714;border:1px solid var(--line);border-radius:13px;padding:17px;color:white;text-align:left;cursor:pointer}
+.action strong{display:block;margin:9px 0 5px}
+.action small{color:var(--muted)}
+.icon{font-size:23px}
+.panel{background:var(--panel);border:1px solid var(--line);padding:17px;border-radius:15px}
+input,select,textarea{width:100%;background:#080e0b;border:1px solid #29372f;color:white;padding:13px;border-radius:9px;margin:7px 0 13px;font-size:14px}
+label{font-size:12px;color:#aab8af}
+button{background:var(--green);color:#04130c;border:0;border-radius:9px;padding:13px 17px;font-weight:700;cursor:pointer}
+.secondary{background:#1b2922;color:white;border:1px solid #34483c}
+.full{width:100%}
+.item{padding:14px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;font-size:13px}
+.item:last-child{border:0}
+.muted{color:var(--muted)}
+.badge{font-size:11px;color:var(--green);background:#103326;padding:5px 8px;border-radius:20px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0b110e;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:12px 3px;z-index:10}
+nav button{background:none;color:#9aa69f;padding:5px;font-size:11px}
+nav button.active{color:var(--green)}
+.page{display:none}
+.page.active{display:block}
+.empty{padding:22px;text-align:center;color:var(--muted);font-size:13px}
+footer{text-align:center;color:#66756c;font-size:11px;margin-top:28px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">GRAMFIN <span>AI</span></div>
+  <div class="tag">● SECURE DEMO</div>
+</header>
+
+<main>
+
+<section id="dashboard" class="page active">
+  <h1>Financial Intelligence</h1>
+  <p class="sub">Welcome to GRAMFIN AI. Organize financial evidence and support transparent reviews.</p>
+
+  <div class="section stats">
+    <div class="card">
+      <div class="stat-label">Borrower profiles</div>
+      <div class="stat-value" id="borrowerCount">0</div>
+    </div>
+    <div class="card">
+      <div class="stat-label">Documents added</div>
+      <div class="stat-value green" id="documentCount">0</div>
+    </div>
+    <div class="card">
+      <div class="stat-label">Transactions recorded</div>
+      <div class="stat-value" id="transactionCount">0</div>
+    </div>
+    <div class="card">
+      <div class="stat-label">Review status</div>
+      <div class="stat-value green">Ready</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3 class="section-title">Quick actions</h3>
+    <div class="actions">
+      <button class="action" onclick="showPage('borrowers')"><span class="icon">👤</span><strong>Borrowers</strong><small>Manage profiles</small></button>
+      <button class="action" onclick="showPage('documents')"><span class="icon">📄</span><strong>Documents</strong><small>Add evidence files</small></button>
+      <button class="action" onclick="showPage('transactions')"><span class="icon">💳</span><strong>Transactions</strong><small>Record cash flow</small></button>
+      <button class="action" onclick="showPage('assistant')"><span class="icon">✦</span><strong>AI Assistant</strong><small>Demo information</small></button>
+    </div>
+  </div>
+
+  <div class="section panel">
+    <h3 class="section-title">Platform purpose</h3>
+    <p class="sub">GRAMFIN AI organizes borrower-provided information and financial evidence to help human reviewers understand records. It does not approve or reject loans.</p>
+  </div>
+</section>
+
+<section id="borrowers" class="page">
+  <h1>Borrower Profiles</h1>
+  <p class="sub">Create and manage demo borrower records.</p>
+  <div class="section panel">
+    <label>Full name</label>
+    <input id="borrowerName" placeholder="Enter borrower name">
+    <label>Village / Location</label>
+    <input id="borrowerVillage" placeholder="Enter village">
+    <label>Occupation</label>
+    <input id="borrowerJob" placeholder="Occupation">
+    <button class="full" onclick="addBorrower()">+ Add borrower</button>
+  </div>
+  <div class="section panel">
+    <h3 class="section-title">Borrower records</h3>
+    <div id="borrowerList" class="empty">No borrower records yet.</div>
+  </div>
+</section>
+
+<section id="documents" class="page">
+  <h1>Document Centre</h1>
+  <p class="sub">Add financial evidence files for your demo workspace.</p>
+  <div class="section panel">
+    <label>Select a document</label>
+    <input type="file" id="documentFile" accept=".pdf,.jpg,.jpeg,.png,.csv,.txt">
+    <button class="full" onclick="addDocument()">Upload to demo workspace</button>
+    <p class="sub" style="margin-top:12px">Demo only: files are not securely transmitted or analysed by an AI service.</p>
+  </div>
+  <div class="section panel">
+    <h3 class="section-title">Added documents</h3>
+    <div id="documentList" class="empty">No documents added.</div>
+  </div>
+</section>
+
+<section id="transactions" class="page">
+  <h1>Transaction Records</h1>
+  <p class="sub">Record income and expenses for a basic cash-flow overview.</p>
+  <div class="section panel">
+    <label>Description</label>
+    <input id="txDescription" placeholder="Example: Farm produce sale">
+    <label>Type</label>
+    <select id="txType"><option value="Income">Income</option><option value="Expense">Expense</option></select>
+    <label>Amount (₹)</label>
+    <input id="txAmount" type="number" min="0" placeholder="Enter amount">
+    <button class="full" onclick="addTransaction()">Add transaction</button>
+  </div>
+  <div class="section panel">
+    <h3 class="section-title">Transaction history</h3>
+    <div id="transactionList" class="empty">No transactions recorded.</div>
+  </div>
+</section>
+
+<section id="assistant" class="page">
+  <h1>GRAMFIN AI Assistant</h1>
+  <p class="sub">A demo interface for financial evidence questions.</p>
+  <div class="section panel">
+    <label>Ask a question</label>
+    <textarea id="question" rows="4" placeholder="Example: What documents should be reviewed for a cash-flow summary?"></textarea>
+    <button class="full" onclick="askAssistant()">Ask assistant</button>
+    <div id="answer" class="sub" style="margin-top:16px"></div>
+  </div>
+  <div class="section panel">
+    <h3 class="section-title">Assistant capabilities planned</h3>
+    <div class="item">Document extraction <span class="badge">Planned</span></div>
+    <div class="item">Transaction classification <span class="badge">Planned</span></div>
+    <div class="item">Telugu language support <span class="badge">Planned</span></div>
+    <div class="item">Evidence summaries <span class="badge">Planned</span></div>
+  </div>
+</section>
+
+<section id="settings" class="page">
+  <h1>Settings</h1>
+  <div class="section panel">
+    <h3 class="section-title">Platform information</h3>
+    <div class="item">Application <strong>GRAMFIN AI</strong></div>
+    <div class="item">Version <strong>1.0 Demo</strong></div>
+    <div class="item">Theme <strong>Premium Black</strong></div>
+    <div class="item">Language <strong>English</strong></div>
+    <p class="sub" style="margin-top:14px">This prototype stores demo records in this browser only. It is not a banking service and does not make lending decisions.</p>
+    <button class="secondary full" style="margin-top:18px" onclick="clearDemo()">Clear demo data</button>
+  </div>
+</section>
+
+<footer>GRAMFIN AI • Financial Intelligence Platform • Demo Prototype</footer>
+</main>
+
+<nav>
+  <button class="active" onclick="showPage('dashboard',this)">⌂<br>Home</button>
+  <button onclick="showPage('borrowers',this)">♙<br>Borrowers</button>
+  <button onclick="showPage('documents',this)">▤<br>Documents</button>
+  <button onclick="showPage('transactions',this)">₹<br>Records</button>
+  <button onclick="showPage('settings',this)">⚙<br>Settings</button>
+</nav>
+
+<script>
+let borrowers=[];
+let documents=[];
+let transactions=[];
+
+function showPage(id,button){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ if(button) button.classList.add('active');
+ else document.querySelectorAll('nav button')[0].classList.toggle('active',id==='dashboard');
+}
+
+function addBorrower(){
+ const name=document.getElementById('borrowerName').value.trim();
+ const village=document.getElementById('borrowerVillage').value.trim();
+ const job=document.getElementById('borrowerJob').value.trim();
+ if(!name){alert('Enter a borrower name');return;}
+ borrowers.push({name,village,job});
+ document.getElementById('borrowerName').value='';
+ document.getElementById('borrowerVillage').value='';
+ document.getElementById('borrowerJob').value='';
+ render();
+}
+
+function addDocument(){
+ const file=document.getElementById('documentFile').files[0];
+ if(!file){alert('Choose a document first');return;}
+ documents.push({name:file.name,size:file.size});
+ document.getElementById('documentFile').value='';
+ render();
+ alert('Document added to this demo list. It has not been uploaded to a server.');
+}
+
+function addTransaction(){
+ const description=document.getElementById('txDescription').value.trim();
+ const type=document.getElementById('txType').value;
+ const amount=Number(document.getElementById('txAmount').value);
+ if(!description||!Number.isFinite(amount)||amount<=0){alert('Enter a description and a valid amount');return;}
+ transactions.push({description,type,amount});
+ document.getElementById('txDescription').value='';
+ document.getElementById('txAmount').value='';
+ render();
+}
+
+function render(){
+ document.getElementById('borrowerCount').textContent=borrowers.length;
+ document.getElementById('documentCount').textContent=documents.length;
+ document.getElementById('transactionCount').textContent=transactions.length;
+
+ document.getElementById('borrowerList').innerHTML=borrowers.length?borrowers.map((b,i)=>`<div class="item"><div><strong>${escapeHTML(b.name)}</strong><br><span class="muted">${escapeHTML(b.village)} · ${escapeHTML(b.job)}</span></div><span class="badge">#${i+1}</span></div>`).join(''):'<div class="empty">No borrower records yet.</div>';
+
+ document.getElementById('documentList').innerHTML=documents.length?documents.map(d=>`<div class="item"><span>📄 ${escapeHTML(d.name)}</span><span class="muted">${(d.size/1024).toFixed(1)} KB</span></div>`).join(''):'<div class="empty">No documents added.</div>';
+
+ document.getElementById('transactionList').innerHTML=transactions.length?transactions.map(t=>`<div class="item"><span>${escapeHTML(t.description)}<br><span class="muted">${t.type}</span></span><strong class="${t.type==='Income'?'green':''}">₹${t.amount.toLocaleString('en-IN')}</strong></div>`).join(''):'<div class="empty">No transactions recorded.</div>';
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function askAssistant(){
+ const q=document.getElementById('question').value.trim();
+ if(!q){alert('Enter a question');return;}
+ document.getElementById('answer').textContent='Demo assistant: A reviewer can organize relevant borrower records, check the source and date of each document, compare transaction entries, and note any missing or inconsistent evidence. This is a fixed demonstration response, not a live AI analysis.';
+}
+
+function clearDemo(){
+ if(!confirm('Clear all demo records?'))return;
+ borrowers=[];documents=[];transactions=[];
+ render();
+}
+
+render();
+</script>
+</body>
+</html>
