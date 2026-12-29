@@ -529,6 +529,40 @@ loanSection.insertAdjacentHTML("afterbegin",`
   <p class="metric-label">Search, filter and update demo loan applications.</p>
  </div>
 `);
+ function renderAdvancedLoans(){
+ const search=document.getElementById("loanSearch").value.toLowerCase();
+ const filter=document.getElementById("loanFilter").value;
+ const rows=loans.filter(l=>{
+  const matches=(l.customer+" "+l.ref).toLowerCase().includes(search);
+  return matches&&(filter==="All"||l.status===filter);
+ });
+ const body=document.getElementById("loanTable");
+ body.innerHTML=rows.map(l=>`
+  <tr>
+   <td>${safe(l.ref)}</td>
+   <td>${safe(l.customer)}</td>
+   <td>₹${Number(l.amount).toLocaleString("en-IN")}</td>
+   <td>${safe(l.type)}</td>
+   <td>
+    <select onchange="updateLoanStatus('${safe(l.ref)}',this.value)">
+     ${["Pending","Under Review","Approved","Rejected"].map(s=>
+      `<option ${l.status===s?"selected":""}>${s}</option>`
+     ).join("")}
+    </select>
+   </td>
+  </tr>
+ `).join("")||"<tr><td colspan='5'>No matching applications.</td></tr>";
+}
+
+function updateLoanStatus(ref,status){
+ const loan=loans.find(l=>l.ref===ref);
+ if(!loan)return;
+ loan.status=status;
+ saveData();
+ renderAll();
+ renderAdvancedLoans();
+ alert("Demo application status updated.");
+}
 </script>
 </body>
 </html>
