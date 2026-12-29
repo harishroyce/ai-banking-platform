@@ -674,6 +674,65 @@ renderAll=function(){
 };
 
 renderAnalytics();
+ document.getElementById("reports").insertAdjacentHTML("afterbegin",`
+ <div class="card" style="margin-bottom:18px">
+  <div class="panel-title">✧ Professional Report Centre</div>
+  <p class="metric-label">Create printable reports from fictional demo records.</p>
+  <label>Report Type</label>
+  <select id="reportType">
+   <option value="portfolio">Loan Portfolio Report</option>
+   <option value="customers">Customer Directory Report</option>
+   <option value="applications">Loan Applications Report</option>
+   <option value="analytics">Financial Analytics Report</option>
+  </select>
+  <button class="action" onclick="generateProfessionalReport()">Generate Report</button>
+  <button class="secondary" onclick="printProfessionalReport()">Print / Save PDF</button>
+ </div>
+ <div id="professionalReport"></div>
+`);
+ function generateProfessionalReport(){
+ const type=document.getElementById("reportType").value;
+ const area=document.getElementById("professionalReport");
+ const date=new Date().toLocaleString("en-IN");
+ let title="",rows="";
+
+ if(type==="portfolio"){
+  title="Loan Portfolio Report";
+  rows=loans.map(l=>`<tr><td>${safe(l.ref)}</td><td>${safe(l.customer)}</td><td>₹${Number(l.amount).toLocaleString("en-IN")}</td><td>${safe(l.status)}</td></tr>`).join("");
+ }else if(type==="customers"){
+  title="Customer Directory Report";
+  rows=customers.map(c=>`<tr><td>${safe(c.name)}</td><td>${safe(c.ref)}</td></tr>`).join("");
+ }else if(type==="applications"){
+  title="Loan Applications Report";
+  rows=loans.map(l=>`<tr><td>${safe(l.ref)}</td><td>${safe(l.customer)}</td><td>₹${Number(l.amount).toLocaleString("en-IN")}</td><td>${safe(l.status)}</td></tr>`).join("");
+ }else{
+  title="Financial Analytics Report";
+  const total=loans.reduce((s,l)=>s+Number(l.amount||0),0);
+  rows=`<tr><td>Total applications</td><td>${loans.length}</td></tr>
+  <tr><td>Total portfolio value</td><td>₹${total.toLocaleString("en-IN")}</td></tr>
+  <tr><td>Total customers</td><td>${customers.length}</td></tr>`;
+ }
+
+ area.innerHTML=`
+ <div class="card" style="padding:24px">
+  <h2 style="color:#a78bfa">GRAMFIN AI</h2>
+  <h3>${title}</h3>
+  <p>Generated: ${date}</p>
+  <p>DEMO REPORT — NOT AN OFFICIAL BANK DOCUMENT</p>
+  <table style="width:100%;border-collapse:collapse">
+   <tbody>${rows||"<tr><td>No demo records available.</td></tr>"}</tbody>
+  </table>
+  <p>Generated from locally stored demonstration data.</p>
+ </div>`;
+}
+
+function printProfessionalReport(){
+ if(!document.getElementById("professionalReport").innerHTML.trim()){
+  alert("Generate a report first.");
+  return;
+ }
+ window.print();
+}
 </script>
 </body>
 </html>
