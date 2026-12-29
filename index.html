@@ -605,6 +605,75 @@ renderAll=function(){
 };
 
 renderCustomerProfiles();
+ document.querySelector("#dashboard").insertAdjacentHTML("beforeend",`
+ <div class="card" style="margin-top:20px">
+  <div class="panel-title">✧ Advanced Analytics</div>
+  <p class="metric-label">Live statistics from local demo records</p>
+  <div class="grid">
+   <div class="card">
+    <div class="metric-label">Approved</div>
+    <div class="metric" id="approvedStat">0</div>
+   </div>
+   <div class="card">
+    <div class="metric-label">Rejected</div>
+    <div class="metric" id="rejectedStat">0</div>
+   </div>
+   <div class="card">
+    <div class="metric-label">Under Review</div>
+    <div class="metric" id="reviewStat">0</div>
+   </div>
+   <div class="card">
+    <div class="metric-label">Portfolio Value</div>
+    <div class="metric" id="portfolioStat">₹0</div>
+   </div>
+  </div>
+  <div class="panel-title">Application Distribution</div>
+  <div id="analyticsBars"></div>
+  <p class="metric-label">These figures describe demo records only, not a real bank portfolio.</p>
+ </div>
+`);
+ function renderAnalytics(){
+ const count=status=>loans.filter(l=>l.status===status).length;
+ const approved=count("Approved");
+ const rejected=count("Rejected");
+ const review=count("Under Review");
+ const pending=count("Pending");
+ const portfolio=loans.reduce((sum,l)=>sum+Number(l.amount||0),0);
+
+ document.getElementById("approvedStat").textContent=approved;
+ document.getElementById("rejectedStat").textContent=rejected;
+ document.getElementById("reviewStat").textContent=review;
+ document.getElementById("portfolioStat").textContent=
+  "₹"+portfolio.toLocaleString("en-IN");
+
+ const values=[
+  ["Approved",approved],
+  ["Rejected",rejected],
+  ["Under Review",review],
+  ["Pending",pending]
+ ];
+ const max=Math.max(1,...values.map(x=>x[1]));
+
+ document.getElementById("analyticsBars").innerHTML=
+ values.map(([name,value])=>`
+  <div style="margin:14px 0">
+   <div class="activity">
+    <span>${name}</span><b>${value}</b>
+   </div>
+   <div style="height:10px;background:#302044;border-radius:10px;overflow:hidden">
+    <div style="height:100%;width:${value/max*100}%;background:linear-gradient(90deg,#713cff,#d18aff);border-radius:10px"></div>
+   </div>
+  </div>
+ `).join("");
+ }
+ const oldAnalyticsRenderAll=renderAll;
+
+renderAll=function(){
+ oldAnalyticsRenderAll();
+ renderAnalytics();
+};
+
+renderAnalytics();
 </script>
 </body>
 </html>
