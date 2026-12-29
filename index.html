@@ -461,6 +461,32 @@ function resetDemo(){
 }
 
 renderAll();
+ function calculateEMI(){
+ const p=Number(document.getElementById("emiPrincipal").value);
+ const annual=Number(document.getElementById("emiRate").value);
+ const years=Number(document.getElementById("emiYears").value);
+ const result=document.getElementById("emiResult");
+
+ if(!Number.isFinite(p)||!Number.isFinite(annual)||
+ !Number.isFinite(years)||p<=0||annual<0||years<=0){
+  result.textContent="Enter valid loan details.";
+  return;
+ }
+
+ const n=years*12;
+ const r=annual/1200;
+ const emi=r===0?p/n:p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+ const total=emi*n;
+
+ result.innerHTML=`
+ <div class="card" style="margin-top:15px">
+  <div class="metric-label">Estimated monthly EMI</div>
+  <div class="metric">₹${emi.toLocaleString("en-IN",{maximumFractionDigits:2})}</div>
+  <p>Total repayment: ₹${total.toLocaleString("en-IN",{maximumFractionDigits:2})}</p>
+  <p>Total interest: ₹${(total-p).toLocaleString("en-IN",{maximumFractionDigits:2})}</p>
+  <p class="metric-label">Illustrative estimate. Actual bank terms and charges may differ.</p>
+ </div>`;
+ }
 </script>
 </body>
 </html>
