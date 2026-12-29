@@ -733,6 +733,68 @@ function printProfessionalReport(){
  }
  window.print();
 }
+ function calculateCreditRisk(loan){
+ const amount=Number(loan.amount)||0;
+ const status=String(loan.status||"").toLowerCase();
+ let score=50;
+
+ if(amount>1000000) score-=10;
+ if(amount>500000) score-=5;
+ if(status==="approved") score+=10;
+ if(status==="rejected") score-=15;
+ if(status==="under review") score+=0;
+
+ score=Math.max(0,Math.min(100,score));
+
+ let level="Medium";
+ if(score>=70) level="Low";
+ if(score<40) level="High";
+
+ return {score,level};
+}
+
+function runBankingIntelligence(){
+ const area=document.getElementById("professionalReport");
+ if(!area){
+  alert("Report Centre not found.");
+  return;
+ }
+
+ const rows=loans.map(l=>{
+  const risk=calculateCreditRisk(l);
+  return `<tr>
+   <td>${safe(l.ref)}</td>
+   <td>${safe(l.customer)}</td>
+   <td>${risk.score}/100</td>
+   <td>${risk.level}</td>
+   <td>${safe(l.status)}</td>
+  </tr>`;
+ }).join("");
+
+ area.innerHTML=`
+ <div class="card">
+  <h2 style="color:#a78bfa">GRAMFIN AI</h2>
+  <h3>Credit Risk Intelligence</h3>
+  <p>SIMULATED DEMO ASSESSMENT</p>
+  <table style="width:100%;border-collapse:collapse">
+   <thead><tr>
+    <th>Loan Ref</th><th>Customer</th>
+    <th>Score</th><th>Risk</th><th>Status</th>
+   </tr></thead>
+   <tbody>${rows||"<tr><td colspan='5'>No demo loans found.</td></tr>"}</tbody>
+  </table>
+  <p>Scores are illustrative and must not be used for real lending decisions.</p>
+ </div>`;
+}
+ document.getElementById("reports").insertAdjacentHTML("afterbegin",`
+ <div class="card" style="margin-bottom:18px">
+  <h3 style="color:#a78bfa">✧ Banking Intelligence</h3>
+  <p class="metric-label">Simulated credit-risk assessment</p>
+  <button class="action" onclick="runBankingIntelligence()">
+   Run Risk Assessment
+  </button>
+ </div>
+`);
 </script>
 </body>
 </html>
