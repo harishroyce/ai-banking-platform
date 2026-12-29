@@ -563,6 +563,48 @@ function updateLoanStatus(ref,status){
  renderAdvancedLoans();
  alert("Demo application status updated.");
 }
+ document.getElementById("customers").insertAdjacentHTML("afterbegin",`
+ <div class="card" style="margin-bottom:18px">
+  <div class="panel-title">Customer Intelligence</div>
+  <input id="customerSearch" placeholder="Search customer name or reference..." oninput="renderCustomerProfiles()">
+  <p class="metric-label">View customer profiles and linked demo applications.</p>
+ </div>
+`);
+ function renderCustomerProfiles(){
+ const q=document.getElementById("customerSearch").value.toLowerCase();
+ const list=customers.filter(c=>(c.name+" "+c.ref).toLowerCase().includes(q));
+ const target=document.getElementById("customerTable");
+ target.innerHTML=list.map(c=>{
+  const linked=loans.filter(l=>l.customer===c.name);
+  return `<tr>
+   <td>${safe(c.name)}</td>
+   <td>${safe(c.ref)}</td>
+   <td>${linked.length} applications</td>
+   <td><button class="secondary" onclick="viewCustomer('${safe(c.ref)}')">View Profile</button></td>
+  </tr>`;
+ }).join("")||"<tr><td colspan='4'>No matching customers.</td></tr>";
+}
+
+function viewCustomer(ref){
+ const c=customers.find(x=>x.ref===ref);
+ if(!c)return;
+ const linked=loans.filter(l=>l.customer===c.name);
+ alert(
+  "CUSTOMER PROFILE — DEMO\n\n"+
+  "Name: "+c.name+"\n"+
+  "Reference: "+c.ref+"\n"+
+  "Loan applications: "+linked.length+"\n\n"+
+  linked.map(l=>l.ref+" — "+l.type+" — ₹"+l.amount+" — "+l.status).join("\n")
+ );
+}
+ const previousRenderAll=renderAll;
+
+renderAll=function(){
+ previousRenderAll();
+ renderCustomerProfiles();
+};
+
+renderCustomerProfiles();
 </script>
 </body>
 </html>
