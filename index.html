@@ -3,1066 +3,192 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GRAMFIN AI | Banking Intelligence</title>
+<meta name="theme-color" content="#090812">
+<title>GRAMFIN AI — Banking Intelligence</title>
 <style>
-:root{
- --bg:#090611;
- --panel:#120d20;
- --card:#191129;
- --purple:#9b5cff;
- --violet:#713cff;
- --pink:#d18aff;
- --text:#f7f2ff;
- --muted:#a99bbd;
- --border:#302044;
- --green:#55e6b0;
-}
-*{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:Inter,Arial,sans-serif;
-}
-button,input,select{font:inherit}
-.app{display:flex;min-height:100vh}
-.sidebar{
- width:245px;background:#100b1b;
- border-right:1px solid var(--border);
- padding:25px 17px;position:fixed;
- top:0;bottom:0;left:0;
-}
-.brand{font-size:22px;font-weight:900;letter-spacing:1px}
-.brand span{color:var(--purple)}
-.tagline{font-size:10px;color:var(--muted);margin-top:6px}
-.nav-title{
- font-size:10px;color:#806e99;
- margin:35px 10px 12px;letter-spacing:2px
-}
-.nav button{
- display:block;width:100%;padding:13px 14px;
- border:0;border-radius:12px;margin:5px 0;
- text-align:left;background:transparent;
- color:var(--muted);cursor:pointer;
-}
-.nav button.active,.nav button:hover{
- color:white;
- background:linear-gradient(100deg,#713cff55,#9b5cff15);
- box-shadow:inset 3px 0 var(--purple);
-}
-.main{margin-left:245px;width:calc(100% - 245px);padding:30px}
-.topbar{
- display:flex;justify-content:space-between;
- align-items:center;gap:15px;margin-bottom:30px;
-}
-.topbar h2{margin:0;font-size:25px}
-.topbar p{margin:7px 0;color:var(--muted);font-size:13px}
-.officer{
- border:1px solid var(--border);padding:10px 15px;
- border-radius:12px;background:var(--panel);
- font-size:12px;
-}
-.officer span{color:var(--green)}
-.section{display:none}
-.section.active{display:block}
-.grid{
- display:grid;grid-template-columns:repeat(4,1fr);
- gap:16px;margin:20px 0;
-}
-.card{
- background:linear-gradient(145deg,#1c1430,#110c1d);
- border:1px solid var(--border);
- border-radius:18px;padding:21px;
- box-shadow:0 12px 35px #0005;
-}
-.metric-label{font-size:12px;color:var(--muted)}
-.metric{font-size:29px;font-weight:800;margin:13px 0}
-.metric-note{font-size:11px;color:var(--green)}
-.panel-title{font-size:17px;font-weight:700;margin-bottom:18px}
-.content-grid{
- display:grid;grid-template-columns:1.5fr 1fr;gap:18px;
-}
-.chart{
- height:210px;display:flex;align-items:end;
- gap:12px;padding:20px 5px 0;
-}
-.bar{
- flex:1;border-radius:8px 8px 2px 2px;
- background:linear-gradient(0deg,#713cff,#c18aff);
- box-shadow:0 0 18px #9b5cff44;
-}
-.activity{
- display:flex;justify-content:space-between;
- padding:13px 0;border-bottom:1px solid var(--border);
- font-size:12px;
-}
-.activity small{color:var(--muted)}
-.action{
- background:linear-gradient(110deg,var(--violet),var(--purple));
- color:white;border:0;padding:12px 18px;
- border-radius:10px;cursor:pointer;font-weight:700;
-}
-.secondary{
- background:#211631;color:white;border:1px solid var(--border);
- padding:11px 16px;border-radius:10px;cursor:pointer;
-}
-input,select{
- background:#100b1b;color:white;border:1px solid var(--border);
- border-radius:10px;padding:12px;width:100%;
- margin:7px 0 14px;outline:none;
-}
-input:focus,select:focus{border-color:var(--purple)}
-label{font-size:12px;color:var(--muted)}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:550px}
-th,td{
- padding:14px;text-align:left;border-bottom:1px solid var(--border);
- font-size:12px;
-}
-th{color:var(--muted);font-weight:500}
-.badge{
- background:#9b5cff22;color:#c49aff;
- padding:5px 9px;border-radius:20px;font-size:10px;
-}
-.mobile-nav{display:none}
-@media(max-width:950px){
- .grid{grid-template-columns:repeat(2,1fr)}
- .content-grid{grid-template-columns:1fr}
-}
-@media(max-width:650px){
- .sidebar{display:none}
- .main{margin:0;width:100%;padding:20px 15px 90px}
- .topbar h2{font-size:20px}
- .grid{gap:10px}
- .card{padding:15px}
- .metric{font-size:23px}
- .mobile-nav{
-  display:flex;position:fixed;bottom:0;left:0;right:0;
-  background:#120d20;border-top:1px solid var(--border);
-  justify-content:space-around;padding:12px 3px;
-  z-index:10;
- }
- .mobile-nav button{
-  background:none;border:0;color:var(--muted);
-  font-size:10px;padding:6px;
- }
-}
+:root{--bg:#090812;--panel:#121020;--panel2:#19162b;--line:#29243f;--text:#f4f0ff;--muted:#a49bbd;--purple:#9b78ff;--purple2:#7048e8;--good:#42d6a4;--warn:#f5bd62;--bad:#ff718b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#241644 0,transparent 35%),var(--bg);color:var(--text);font:14px Inter,system-ui,-apple-system,Segoe UI,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:flex;min-height:100vh}.sidebar{width:245px;background:#0d0b17;border-right:1px solid var(--line);padding:22px 14px;position:fixed;inset:0 auto 0 0;overflow:auto;z-index:5}.brand{display:flex;align-items:center;gap:11px;padding:4px 10px 26px}.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,#b59aff,#633be0);display:grid;place-items:center;font-weight:900;color:white;box-shadow:0 8px 28px #8056ff55}.brand b{font-size:15px;letter-spacing:1.4px}.brand small{display:block;color:var(--muted);font-size:10px;margin-top:3px;letter-spacing:1px}.navlabel{color:#716987;font-size:10px;font-weight:800;letter-spacing:1.5px;padding:13px 12px 8px}.nav button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:#b7afca;padding:12px;border-radius:11px;text-align:left;margin:3px 0}.nav button:hover,.nav button.active{background:linear-gradient(100deg,#7951df33,#7951df0a);color:#fff}.nav button.active{box-shadow:inset 3px 0 var(--purple)}.nav .ico{width:20px;text-align:center;font-size:16px}.sidefoot{border-top:1px solid var(--line);margin-top:25px;padding:17px 10px;color:var(--muted);font-size:11px;line-height:1.6}.main{margin-left:245px;width:calc(100% - 245px);padding:25px 30px 60px;max-width:1600px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:27px}.eyebrow{color:#ad91ff;font-size:10px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}.topbar h1{font-size:25px;margin:5px 0 0;letter-spacing:-.6px}.topright{display:flex;align-items:center;gap:12px}.statuspill{border:1px solid #4a3a70;background:#21183a;color:#cbb9ff;padding:8px 11px;border-radius:30px;font-size:11px}.avatar{width:36px;height:36px;border-radius:50%;background:#342653;display:grid;place-items:center;color:#d7c9ff;font-weight:800}.page{display:none}.page.active{display:block}.welcome{padding:25px;border:1px solid #40315f;border-radius:18px;background:linear-gradient(115deg,#211638,#151126 65%,#1b1530);margin-bottom:20px;position:relative;overflow:hidden}.welcome:after{content:"✦";position:absolute;right:8%;top:-35px;font-size:150px;color:#a88aff12}.welcome h2{font-size:23px;margin:8px 0}.welcome p{color:#bcb2d2;margin:0;max-width:650px;line-height:1.6}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.grid2{display:grid;grid-template-columns:1.35fr 1fr;gap:15px;margin-top:15px}.card{background:linear-gradient(145deg,#171426,#11101c);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}.metric{color:var(--muted);font-size:12px}.metricval{font-size:25px;font-weight:750;margin:9px 0 4px;letter-spacing:-.6px}.sub{font-size:11px;color:#8f86a8}.cardhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.card h3{font-size:14px;margin:0}.cardhead span{font-size:10px;color:var(--muted)}.barrow{display:grid;grid-template-columns:100px 1fr 35px;gap:10px;align-items:center;margin:14px 0;color:#c5bdd6;font-size:11px}.bar{height:7px;border-radius:9px;background:#29243b;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#7650dc,#bd9cff);border-radius:9px}.activity{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid #282339}.activity:last-child{border:0}.dot{width:8px;height:8px;border-radius:50%;background:var(--purple);margin-top:5px;flex:none}.activity b{font-size:12px}.activity small{display:block;color:var(--muted);margin-top:4px;font-size:10px}.sectiontitle{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0 17px}.sectiontitle h2{font-size:20px;margin:0}.sectiontitle p{color:var(--muted);font-size:12px;margin:5px 0 0}.btn{border:1px solid #6248a0;background:linear-gradient(135deg,#8059e7,#5b37bd);color:white;border-radius:10px;padding:10px 14px;font-weight:700;font-size:12px}.btn.secondary{background:#211c32;border-color:#39304f;color:#ded5f4}.btn.ghost{background:transparent;border-color:var(--line);color:#c8bedb}.btn.danger{background:#3b1d2b;border-color:#6a2b42;color:#ff9caf}.controls{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}.field{display:flex;flex-direction:column;gap:7px;margin:11px 0;min-width:0}.field label{font-size:11px;color:#bdb4d0}.field input,.field select,.field textarea,.controls input,.controls select{width:100%;background:#0d0b17;color:var(--text);border:1px solid #39324d;border-radius:9px;padding:11px;outline:none}.field input:focus,.field select:focus,.field textarea:focus,.controls input:focus{border-color:var(--purple)}.field textarea{min-height:90px;resize:vertical}.controls input{max-width:260px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;min-width:600px}th,td{text-align:left;padding:12px 13px;border-bottom:1px solid #29243b;font-size:11px}th{color:#9d93b5;background:#171426;font-size:10px;text-transform:uppercase;letter-spacing:.7px}td{color:#ded7eb}tr:last-child td{border:0}.tag{display:inline-block;padding:5px 8px;border-radius:20px;background:#28213b;color:#c9b6ff;font-size:10px}.tag.good{background:#12372f;color:#70e6bd}.tag.warn{background:#3b2d19;color:#ffd28a}.tag.bad{background:#3d1e2b;color:#ff9caf}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.notice{padding:12px;border:1px solid #5b4727;background:#302516;color:#f3d49c;border-radius:10px;font-size:11px;line-height:1.5;margin:12px 0}.result{padding:14px;background:#211a34;border:1px solid #49376f;border-radius:12px;margin-top:13px;line-height:1.7}.empty{padding:24px;text-align:center;color:var(--muted);font-size:12px}.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.quick button{background:#1c1830;border:1px solid #332b49;color:#e6dcff;padding:14px;border-radius:12px;text-align:left}.quick button b{display:block;margin-bottom:5px}.quick button small{color:var(--muted)}.mobilehead{display:none}.muted{color:var(--muted)}.footer{color:#756d89;font-size:10px;text-align:center;margin-top:25px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.main{padding:22px 18px}}
+@media(max-width:680px){.sidebar{width:100%;height:62px;inset:auto 0 0;padding:5px 7px;border-right:0;border-top:1px solid var(--line);display:flex;overflow-x:auto;background:#0d0b17}.brand,.navlabel,.sidefoot{display:none}.nav{display:flex;width:100%;gap:4px}.nav button{min-width:65px;flex-direction:column;justify-content:center;gap:3px;padding:5px 4px;margin:0;font-size:9px}.nav .ico{font-size:16px}.main{margin:0;width:100%;padding:17px 13px 85px}.topbar{margin-bottom:18px}.topbar h1{font-size:21px}.statuspill{display:none}.welcome{padding:19px}.welcome h2{font-size:19px}.grid{gap:9px}.card{padding:14px}.metricval{font-size:21px}.two,.three{grid-template-columns:1fr}.quick{grid-template-columns:1fr 1fr}.sectiontitle{align-items:flex-start}.sectiontitle .btn{padding:9px}.topright{gap:7px}}
+@media print{body{background:white;color:#111}.sidebar,.topbar,.no-print,.footer{display:none!important}.main{margin:0;width:100%;padding:0}.page{display:none!important}#reports.page{display:block!important}.card,.welcome{background:white;color:#111;border:1px solid #ccc;break-inside:avoid}table{min-width:0}th,td{color:#111;border-color:#ddd}.tag{color:#111;background:#eee}.muted,.metric,.sub{color:#444}}
 </style>
 </head>
 <body>
 <div class="app">
 <aside class="sidebar">
- <div class="brand">GRAMFIN <span>AI</span></div>
- <div class="tagline">INDEPENDENT BANKING INTELLIGENCE</div>
- <div class="nav-title">WORKSPACE</div>
- <div class="nav">
-  <button class="active" onclick="showPage('dashboard',this)">◈ Dashboard</button>
-  <button onclick="showPage('customers',this)">♙ Customers</button>
-  <button onclick="showPage('loans',this)">▤ Loan Management</button>
-  <button onclick="showPage('analysis',this)">✧ AI Credit Analysis</button>
-  <button onclick="showPage('reports',this)">▧ Reports</button>
-  <button onclick="showPage('settings',this)">⚙ Settings</button>
- </div>
- <div class="nav-title">SYSTEM</div>
- <div class="tagline">SECURE DEMO ENVIRONMENT</div>
+ <div class="brand"><div class="logo">G</div><div><b>GRAMFIN AI</b><small>BANKING INTELLIGENCE</small></div></div>
+ <div class="navlabel">WORKSPACE</div>
+ <nav class="nav" id="navigation">
+  <button class="active" data-page="dashboard"><span class="ico">◈</span>Overview</button>
+  <button data-page="customers"><span class="ico">♙</span>Customers</button>
+  <button data-page="loans"><span class="ico">▤</span>Loans</button>
+  <button data-page="intelligence"><span class="ico">✧</span>Intelligence</button>
+  <button data-page="calculator"><span class="ico">⌗</span>Calculators</button>
+  <button data-page="officer"><span class="ico">▣</span>Officer</button>
+  <button data-page="documents"><span class="ico">▧</span>Documents</button>
+  <button data-page="analytics"><span class="ico">◫</span>Analytics</button>
+  <button data-page="reports"><span class="ico">▥</span>Reports</button>
+  <button data-page="assistant"><span class="ico">✦</span>AI Assistant</button>
+  <button data-page="settings"><span class="ico">⚙</span>Settings</button>
+ </nav>
+ <div class="sidefoot">LOCAL DEMONSTRATION MODE<br>Fictional records only · Not a banking system</div>
 </aside>
 <main class="main">
 <header class="topbar">
- <div>
-  <h2 id="pageTitle">Dashboard</h2>
-  <p>Welcome to your banking intelligence workspace.</p>
- </div>
- <div class="officer">● <span>DEMO MODE</span> &nbsp; Officer</div>
+ <div><div class="eyebrow">GRAMFIN / <span id="crumb">OVERVIEW</span></div><h1 id="pageTitle">Executive Overview</h1></div>
+ <div class="topright"><span class="statuspill">● DEMO ENVIRONMENT</span><div class="avatar">GF</div></div>
 </header>
-<section class="section active" id="dashboard">
+
+<section class="page active" id="dashboard">
+ <div class="welcome"><div class="eyebrow">INTELLIGENCE AT A GLANCE</div><h2>Welcome to your command centre.</h2><p>One unified workspace for exploring fictional loan records, reviewing demo workflows and understanding portfolio indicators.</p></div>
  <div class="grid">
-  <div class="card">
-   <div class="metric-label">Total Customers</div>
-   <div class="metric" id="customerCount">0</div>
-   <div class="metric-note">Demo records</div>
-  </div>
-  <div class="card">
-   <div class="metric-label">Loan Applications</div>
-   <div class="metric" id="loanCount">0</div>
-   <div class="metric-note">Tracked applications</div>
-  </div>
-  <div class="card">
-   <div class="metric-label">Pending Reviews</div>
-   <div class="metric" id="pendingCount">0</div>
-   <div class="metric-note">Awaiting review</div>
-  </div>
-  <div class="card">
-   <div class="metric-label">AI Assessments</div>
-   <div class="metric" id="analysisCount">0</div>
-   <div class="metric-note">Demo calculations</div>
-  </div>
+  <div class="card"><div class="metric">Total Applications</div><div class="metricval" id="mLoans">0</div><div class="sub">Local demo records</div></div>
+  <div class="card"><div class="metric">Demo Customers</div><div class="metricval" id="mCustomers">0</div><div class="sub">Fictional profiles</div></div>
+  <div class="card"><div class="metric">Pending Reviews</div><div class="metricval" id="mPending">0</div><div class="sub">Status contains review</div></div>
+  <div class="card"><div class="metric">Portfolio Amount</div><div class="metricval" id="mPortfolio">₹0</div><div class="sub">Sum of demo applications</div></div>
  </div>
- <div class="content-grid">
-  <div class="card">
-   <div class="panel-title">Platform Overview</div>
-   <div class="chart">
-    <div class="bar" style="height:35%"></div>
-    <div class="bar" style="height:55%"></div>
-    <div class="bar" style="height:43%"></div>
-    <div class="bar" style="height:75%"></div>
-    <div class="bar" style="height:60%"></div>
-    <div class="bar" style="height:90%"></div>
-    <div class="bar" style="height:70%"></div>
-   </div>
-   <p class="metric-label">Illustrative dashboard graphic — not live banking data.</p>
-  </div>
-  <div class="card">
-   <div class="panel-title">Recent Activity</div>
-   <div id="recentActivity">
-    <div class="activity"><span>Platform initialized</span><small>Ready</small></div>
-    <div class="activity"><span>Demo environment</span><small>Active</small></div>
-   </div>
-  </div>
+ <div class="grid2">
+  <div class="card"><div class="cardhead"><h3>Application distribution</h3><span>LOCAL DATA</span></div><div id="dashBars"></div></div>
+  <div class="card"><div class="cardhead"><h3>Recent activity</h3><span>THIS DEVICE</span></div><div id="dashActivity"></div></div>
  </div>
+ <div class="card" style="margin-top:15px"><div class="cardhead"><h3>Quick launch</h3><span>WORKSPACE SHORTCUTS</span></div><div class="quick">
+  <button data-go="loans"><b>▤ Loan register</b><small>Browse and update demo loans</small></button>
+  <button data-go="intelligence"><b>✧ Risk intelligence</b><small>Explore illustrative risk indicators</small></button>
+  <button data-go="calculator"><b>⌗ EMI calculator</b><small>Estimate a sample repayment</small></button>
+  <button data-go="officer"><b>▣ Officer workspace</b><small>Record fictional review notes</small></button>
+  <button data-go="documents"><b>▧ Document register</b><small>Track demo document labels</small></button>
+  <button data-go="reports"><b>▥ Report centre</b><small>Print a local summary</small></button>
+ </div></div>
 </section>
-<section class="section" id="customers">
- <div class="card">
-  <div class="panel-title">Customer Management</div>
-  <label>Customer name</label>
-  <input id="customerName" placeholder="Enter demo customer name">
-  <label>Customer reference</label>
-  <input id="customerRef" placeholder="Enter demo reference">
-  <button class="action" onclick="addCustomer()">+ Add Customer</button>
- </div>
- <div class="card" style="margin-top:18px">
-  <div class="panel-title">Customer Directory</div>
-  <div class="table-wrap">
-   <table>
-    <thead><tr><th>Name</th><th>Reference</th><th>Action</th></tr></thead>
-    <tbody id="customerTable"></tbody>
-   </table>
-  </div>
+
+<section class="page" id="customers">
+ <div class="sectiontitle"><div><h2>Customer directory</h2><p>Fictional customer records stored on this device.</p></div><button class="btn" id="addCustomerBtn">＋ Add customer</button></div>
+ <div class="controls"><input id="customerSearch" placeholder="Search name or reference..."></div>
+ <div class="tablewrap"><table><thead><tr><th>Customer</th><th>Reference</th><th>Linked applications</th><th>Action</th></tr></thead><tbody id="customerRows"></tbody></table></div>
+ <div class="notice">Use invented names and references only. Do not enter real customer identity or financial information.</div>
+</section>
+
+<section class="page" id="loans">
+ <div class="sectiontitle"><div><h2>Loan register</h2><p>Manage fictional loan applications and demo statuses.</p></div><button class="btn" id="addLoanBtn">＋ Add application</button></div>
+ <div class="controls"><input id="loanSearch" placeholder="Search loan or customer..."><select id="loanFilter"><option value="">All statuses</option><option>Under Review</option><option>Approved</option><option>Rejected</option><option>Pending</option></select></div>
+ <div class="tablewrap"><table><thead><tr><th>Reference</th><th>Customer</th><th>Amount</th><th>Status</th><th>Update status</th></tr></thead><tbody id="loanRows"></tbody></table></div>
+</section>
+
+<section class="page" id="intelligence">
+ <div class="sectiontitle"><div><h2>Credit risk intelligence</h2><p>Transparent, illustrative indicators—not credit scoring or underwriting.</p></div><button class="btn" id="runRisk">Run demo assessment</button></div>
+ <div class="notice">This demonstration uses only application amount and current demo status. It does not assess a real person's creditworthiness, detect fraud, or support lending decisions.</div>
+ <div class="grid" id="riskSummary"></div>
+ <div class="tablewrap" style="margin-top:15px"><table><thead><tr><th>Reference</th><th>Customer</th><th>Demo indicator</th><th>Label</th><th>Current status</th></tr></thead><tbody id="riskRows"></tbody></table></div>
+</section>
+
+<section class="page" id="calculator">
+ <div class="sectiontitle"><div><h2>Financial calculators</h2><p>General mathematical estimates for learning and demonstration.</p></div></div>
+ <div class="two">
+  <div class="card"><h3>EMI calculator</h3><div class="field"><label>Principal amount (₹)</label><input id="emiPrincipal" type="number" min="1" value="500000"></div><div class="field"><label>Annual interest rate (%)</label><input id="emiRate" type="number" min="0" step=".1" value="9"></div><div class="field"><label>Tenure (years)</label><input id="emiYears" type="number" min="1" value="5"></div><button class="btn" id="calcEmi">Calculate EMI</button><div class="result" id="emiResult">Enter values and calculate an estimate.</div></div>
+  <div class="card"><h3>Monthly cash-flow illustration</h3><div class="field"><label>Monthly income (₹)</label><input id="cashIncome" type="number" value="50000"></div><div class="field"><label>Monthly expenses (₹)</label><input id="cashExpenses" type="number" value="15000"></div><div class="field"><label>Existing monthly commitments (₹)</label><input id="cashCommit" type="number" value="5000"></div><button class="btn" id="calcCash">Calculate cash flow</button><div class="result" id="cashResult">Enter values and calculate an estimate.</div></div>
  </div>
 </section>
 
-<section class="section" id="loans">
- <div class="card">
-  <div class="panel-title">New Loan Application</div>
-  <label>Customer</label>
-  <select id="loanCustomer"></select>
-  <label>Loan amount (₹)</label>
-  <input id="loanAmount" type="number" min="1" placeholder="Enter demo amount">
-  <label>Loan type</label>
-  <select id="loanType">
-   <option>Personal Loan</option>
-   <option>Business Loan</option>
-   <option>Education Loan</option>
-   <option>Home Loan</option>
-  </select>
-  <button class="action" onclick="addLoan()">Create Application</button>
- </div>
- <div class="card" style="margin-top:18px">
-  <div class="panel-title">Loan Applications</div>
-  <div class="table-wrap">
-   <table>
-    <thead><tr><th>Reference</th><th>Customer</th><th>Amount</th><th>Type</th><th>Status</th></tr></thead>
-    <tbody id="loanTable"></tbody>
-   </table>
-  </div>
+<section class="page" id="officer">
+ <div class="sectiontitle"><div><h2>Officer review workspace</h2><p>Record a fictional review activity for demonstration.</p></div></div>
+ <div class="two">
+  <div class="card"><h3>New review note</h3><div class="field"><label>Loan reference</label><input id="reviewRef" placeholder="GF-1001"></div><div class="field"><label>Review note</label><textarea id="reviewNote" placeholder="Write a fictional note..."></textarea></div><div class="field"><label>Demo review stage</label><select id="reviewStage"><option>Pending Review</option><option>More Information Needed</option><option>Demo Review Complete</option></select></div><button class="btn" id="saveReview">Save review note</button><div id="reviewMessage" class="muted" style="margin-top:10px"></div></div>
+  <div class="card"><div class="cardhead"><h3>Review activity</h3><span id="reviewCount">0 ENTRIES</span></div><div id="reviewHistory"></div></div>
  </div>
 </section>
 
-<section class="section" id="analysis">
- <div class="card">
-  <div class="panel-title">AI Credit Analysis — Demo Calculator</div>
-  <p class="metric-label">Enter fictional financial figures only. This calculator does not approve or reject loans.</p>
-  <label>Monthly income (₹)</label>
-  <input id="income" type="number" min="0" placeholder="Example: 50000">
-  <label>Monthly debt payments (₹)</label>
-  <input id="debt" type="number" min="0" placeholder="Example: 10000">
-  <label>Monthly living expenses (₹)</label>
-  <input id="expenses" type="number" min="0" placeholder="Example: 15000">
-  <button class="action" onclick="runAnalysis()">Calculate Assessment</button>
-  <div id="analysisResult" style="margin-top:20px"></div>
+<section class="page" id="documents">
+ <div class="sectiontitle"><div><h2>Document register</h2><p>Track fictional document labels and checklist states only.</p></div></div>
+ <div class="notice">This is not a file upload or verification system. Never enter real identity numbers, account details, bank statements or private documents.</div>
+ <div class="two">
+  <div class="card"><h3>Add document checklist item</h3><div class="field"><label>Loan reference</label><input id="docRef" placeholder="GF-1001"></div><div class="field"><label>Document label</label><input id="docName" placeholder="Sample income proof"></div><div class="field"><label>Category</label><select id="docType"><option>Identity checklist item</option><option>Address checklist item</option><option>Income checklist item</option><option>Bank record checklist item</option><option>Other</option></select></div><button class="btn" id="addDoc">Add checklist item</button><div id="docMessage" class="muted" style="margin-top:10px"></div></div>
+  <div class="card"><div class="cardhead"><h3>Checklist summary</h3><span id="docCount">0 ITEMS</span></div><div id="docList"></div></div>
  </div>
 </section>
 
-<section class="section" id="reports">
- <div class="card">
-  <div class="panel-title">Reports Centre</div>
-  <p class="metric-label">Generate a summary of local demo records.</p>
-  <div id="reportSummary"></div>
-  <button class="action" onclick="printReport()">Print / Save PDF</button>
- </div>
+<section class="page" id="analytics">
+ <div class="sectiontitle"><div><h2>Portfolio analytics</h2><p>Descriptive summaries of locally stored demonstration records.</p></div><button class="btn secondary" id="refreshAnalytics">Refresh</button></div>
+ <div class="grid" id="analyticsMetrics"></div>
+ <div class="grid2"><div class="card"><div class="cardhead"><h3>Status mix</h3><span>DEMO APPLICATIONS</span></div><div id="analyticsBars"></div></div><div class="card"><div class="cardhead"><h3>Portfolio notes</h3></div><div id="analyticsNotes" class="muted"></div></div></div>
 </section>
 
-<section class="section" id="settings">
- <div class="card">
-  <div class="panel-title">Platform Settings</div>
-  <p>GRAMFIN AI — Midnight Purple Edition</p>
-  <p class="metric-label">Independent Banking Intelligence Platform</p>
-  <p class="metric-label">Environment: Browser-only demo</p>
-  <button class="secondary" onclick="resetDemo()">Reset Demo Data</button>
- </div>
+<section class="page" id="reports">
+ <div class="sectiontitle"><div><h2>Report centre</h2><p>Generate a printable summary from fictional local records.</p></div><button class="btn" id="printReport">Print / Save PDF</button></div>
+ <div class="card no-print"><div class="field"><label>Report type</label><select id="reportType"><option value="portfolio">Portfolio summary</option><option value="customers">Customer directory</option><option value="reviews">Officer review activity</option><option value="documents">Document checklist</option></select></div><button class="btn" id="generateReport">Generate report preview</button></div>
+ <div id="reportPreview" class="card" style="margin-top:15px"><div class="empty">Choose a report type and generate a preview.</div></div>
 </section>
 
-<div class="mobile-nav">
- <button onclick="showPage('dashboard')">◈<br>Home</button>
- <button onclick="showPage('customers')">♙<br>Customers</button>
- <button onclick="showPage('loans')">▤<br>Loans</button>
- <button onclick="showPage('analysis')">✧<br>AI Analysis</button>
- <button onclick="showPage('reports')">▧<br>Reports</button>
-</div>
+<section class="page" id="assistant">
+ <div class="sectiontitle"><div><h2>GRAMFIN AI assistant</h2><p>Guided help for navigating this demonstration.</p></div><span class="tag">RULE-BASED DEMO</span></div>
+ <div class="card"><div id="chatMessages" style="min-height:210px;max-height:380px;overflow:auto"><div class="activity"><div class="dot"></div><div><b>GRAMFIN Assistant</b><small>Hello. I can explain the demo tools and help you navigate the workspace. I am not connected to a real AI service.</small></div></div></div><div class="controls" style="margin-top:15px"><input id="chatInput" style="flex:1;max-width:none" placeholder="Ask about a feature..."><button class="btn" id="sendChat">Send</button></div><div class="muted" style="font-size:10px">Do not enter passwords, account numbers, customer details or confidential information.</div></div>
+</section>
+
+<section class="page" id="settings">
+ <div class="sectiontitle"><div><h2>Workspace settings</h2><p>Local demonstration preferences and data controls.</p></div></div>
+ <div class="two">
+  <div class="card"><h3>Workspace information</h3><p class="muted">GRAMFIN AI · Banking Intelligence Demo</p><p class="muted">Version: Unified Preview 1.0</p><p class="muted">Storage: Browser localStorage on this device</p><p class="muted">Connectivity: No backend connected</p></div>
+  <div class="card"><h3>Demo data controls</h3><p class="muted">Export a JSON backup of local demo records or reset the demonstration data.</p><div class="controls"><button class="btn secondary" id="exportData">Export demo backup</button><button class="btn danger" id="resetData">Reset demo data</button></div><div id="settingsMessage" class="muted"></div></div>
+ </div>
+ <div class="notice">This website is a prototype, not a bank, financial institution, credit bureau, secure customer system or production lending platform. It has no real authentication, server database, document verification, fraud detection or connected AI.</div>
+</section>
+<div class="footer">GRAMFIN AI · PRIVATE LOCAL DEMONSTRATION · FICTIONAL DATA ONLY</div>
 </main>
 </div>
+
+<div id="modal" style="display:none;position:fixed;inset:0;background:#000b;z-index:20;align-items:center;justify-content:center;padding:16px"><div class="card" style="width:min(440px,100%);background:#171426"><div class="cardhead"><h3 id="modalTitle">Add record</h3><button class="btn ghost" id="closeModal">Close</button></div><div id="modalBody"></div></div></div>
+
 <script>
+"use strict";
 const $=id=>document.getElementById(id);
-let customers=JSON.parse(localStorage.getItem("gf_customers")||"[]");
-let loans=JSON.parse(localStorage.getItem("gf_loans")||"[]");
-let assessments=0;
-
-function saveData(){
- localStorage.setItem("gf_customers",JSON.stringify(customers));
- localStorage.setItem("gf_loans",JSON.stringify(loans));
-}
-
-function showPage(id,btn){
- document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
- $(id).classList.add("active");
- document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
- if(btn)btn.classList.add("active");
- $("pageTitle").textContent={
- dashboard:"Dashboard",
- customers:"Customer Management",
- loans:"Loan Management",
- analysis:"AI Credit Analysis",
- reports:"Reports Centre",
- settings:"Settings"
- }[id]||"GRAMFIN AI";
- if(id==="reports")renderReport();
-}
-
-function addCustomer(){
- const name=$("customerName").value.trim();
- const ref=$("customerRef").value.trim();
- if(!name||!ref){alert("Enter both customer name and reference.");return}
- customers.push({name,ref});
- saveData();
- $("customerName").value="";
- $("customerRef").value="";
- renderAll();
- alert("Demo customer added.");
-}
-
-function addLoan(){
- const customer=$("loanCustomer").value;
- const amount=Number($("loanAmount").value);
- const type=$("loanType").value;
- if(!customer){alert("Add a demo customer first.");return}
- if(!Number.isFinite(amount)||amount<=0){alert("Enter a valid amount.");return}
- loans.push({
-  ref:"GF-"+Date.now().toString().slice(-7),
-  customer,amount,type,status:"Pending"
- });
- saveData();
- $("loanAmount").value="";
- renderAll();
- alert("Demo application created.");
-}
-
-function runAnalysis(){
- const income=Number($("income").value);
- const debt=Number($("debt").value);
- const expenses=Number($("expenses").value);
- if(![income,debt,expenses].every(Number.isFinite)||
- income<=0||debt<0||expenses<0){
-  alert("Enter valid financial figures.");
-  return;
- }
- if(debt>income||expenses>income){
-  alert("Check your figures. Debt and expenses should be valid amounts.");
-  return;
- }
- const ratio=debt/income*100;
- const remaining=income-debt-expenses;
- let observation="Review the figures and supporting information.";
- if(ratio<30)observation="Debt payment ratio is below 30% in this example.";
- else if(ratio<50)observation="Debt payment ratio is between 30% and 50% in this example.";
- else observation="Debt payment ratio is 50% or higher in this example.";
- assessments++;
- $("analysisResult").innerHTML=`
- <div class="card">
-  <div class="metric-label">Monthly amount remaining</div>
-  <div class="metric">₹${remaining.toLocaleString("en-IN")}</div>
-  <div class="activity"><span>Debt-to-income ratio</span><b>${ratio.toFixed(1)}%</b></div>
-  <div class="activity"><span>Illustrative observation</span><b>${observation}</b></div>
-  <p class="metric-label">This is arithmetic only, not an AI credit score, creditworthiness decision, or loan recommendation. A qualified officer must independently review any real application.</p>
- </div>`;
- $("analysisCount").textContent=assessments;
-}
-
-function renderAll(){
- $("customerCount").textContent=customers.length;
- $("loanCount").textContent=loans.length;
- $("pendingCount").textContent=loans.filter(x=>x.status==="Pending").length;
-
- $("customerTable").innerHTML=customers.map((c,i)=>`
- <tr><td>${safe(c.name)}</td><td>${safe(c.ref)}</td>
- <td><button class="secondary" onclick="removeCustomer(${i})">Remove</button></td></tr>
- `).join("")||"<tr><td colspan='3'>No demo customers yet.</td></tr>";
-
- $("loanCustomer").innerHTML=customers.map(c=>
- `<option value="${safe(c.name)}">${safe(c.name)}</option>`
- ).join("");
-
- $("loanTable").innerHTML=loans.map(l=>`
- <tr><td>${safe(l.ref)}</td><td>${safe(l.customer)}</td>
- <td>₹${Number(l.amount).toLocaleString("en-IN")}</td>
- <td>${safe(l.type)}</td><td><span class="badge">${safe(l.status)}</span></td></tr>
- `).join("")||"<tr><td colspan='5'>No demo applications yet.</td></tr>";
-
- $("recentActivity").innerHTML=`
- <div class="activity"><span>Demo customers</span><small>${customers.length}</small></div>
- <div class="activity"><span>Demo applications</span><small>${loans.length}</small></div>
- <div class="activity"><span>Environment</span><small>Local demo</small></div>`;
-}
-
-function safe(value){
- return String(value).replace(/[&<>"']/g,ch=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",
- '"':"&quot;","'":"&#39;"
- })[ch]);
-}
-
-function removeCustomer(index){
- if(!confirm("Remove this demo customer?"))return;
- customers.splice(index,1);
- saveData();
- renderAll();
-}
-
-function renderReport(){
- $("reportSummary").innerHTML=`
- <div class="activity"><span>Demo customers</span><b>${customers.length}</b></div>
- <div class="activity"><span>Demo loan applications</span><b>${loans.length}</b></div>
- <div class="activity"><span>Pending applications</span><b>${loans.filter(x=>x.status==="Pending").length}</b></div>
- <div class="activity"><span>AI calculations this session</span><b>${assessments}</b></div>
- <p class="metric-label">Generated: ${new Date().toLocaleString()}</p>`;
-}
-
-function printReport(){
- renderReport();
- window.print();
-}
-
-function resetDemo(){
- if(!confirm("Delete all local demo customers and loan applications?"))return;
- customers=[];
- loans=[];
- saveData();
- assessments=0;
- $("analysisCount").textContent="0";
- $("analysisResult").innerHTML="";
- renderAll();
- renderReport();
-}
-
+const read=(key,fallback=[])=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
+const write=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
+const money=n=>"₹"+(Number(n)||0).toLocaleString("en-IN",{maximumFractionDigits:0});
+const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let customers=read("gramfin_customers",[
+ {name:"Aarav Demo",ref:"CUS-1001"},
+ {name:"Mira Sample",ref:"CUS-1002"},
+ {name:"Dev Test",ref:"CUS-1003"}
+]);
+let loans=read("gramfin_loans",[
+ {ref:"GF-1001",customer:"Aarav Demo",amount:500000,status:"Under Review"},
+ {ref:"GF-1002",customer:"Mira Sample",amount:300000,status:"Approved"},
+ {ref:"GF-1003",customer:"Dev Test",amount:150000,status:"Pending"}
+]);
+let reviews=read("gramfin_reviews",[]),docs=read("gramfin_docs",[]),activity=read("gramfin_activity",[]);
+function logActivity(message){activity.unshift({message,date:new Date().toLocaleString("en-IN")});activity=activity.slice(0,30);write("gramfin_activity",activity)}
+function saveAll(){write("gramfin_customers",customers);write("gramfin_loans",loans);write("gramfin_reviews",reviews);write("gramfin_docs",docs)}
+function go(page){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===page));document.querySelectorAll("#navigation button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));const names={dashboard:"Executive Overview",customers:"Customer Directory",loans:"Loan Register",intelligence:"Credit Risk Intelligence",calculator:"Financial Calculators",officer:"Officer Workspace",documents:"Document Register",analytics:"Portfolio Analytics",reports:"Report Centre",assistant:"AI Assistant",settings:"Workspace Settings"};$("pageTitle").textContent=names[page]||"GRAMFIN AI";$("crumb").textContent=page.toUpperCase();if(page==="analytics")renderAnalytics();if(page==="reports")generateReport();window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll("#navigation button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
+function statusTag(status){let s=String(status).toLowerCase(),cls=s==="approved"||s.includes("complete")?"good":s==="rejected"?"bad":"warn";return `<span class="tag ${cls}">${esc(status)}</span>`}
+function renderDashboard(){const total=loans.reduce((s,l)=>s+(Number(l.amount)||0),0);$("mLoans").textContent=loans.length;$("mCustomers").textContent=customers.length;$("mPending").textContent=loans.filter(l=>String(l.status).toLowerCase().includes("review")||String(l.status).toLowerCase()==="pending").length;$("mPortfolio").textContent=money(total);const statuses=["Approved","Under Review","Pending","Rejected"];const max=Math.max(1,loans.length);$("dashBars").innerHTML=statuses.map(s=>{let n=loans.filter(l=>l.status===s).length;return `<div class="barrow"><span>${s}</span><div class="bar"><i style="width:${n/max*100}%"></i></div><b>${n}</b></div>`}).join("");$("dashActivity").innerHTML=activity.slice(0,5).map(a=>`<div class="activity"><div class="dot"></div><div><b>${esc(a.message)}</b><small>${esc(a.date)}</small></div></div>`).join("")||'<div class="empty">No recent activity yet.</div>'}
+function renderCustomers(){let q=($("customerSearch").value||"").toLowerCase();let list=customers.filter(c=>(c.name+" "+c.ref).toLowerCase().includes(q));$("customerRows").innerHTML=list.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.ref)}</td><td>${loans.filter(l=>l.customer===c.name).length}</td><td><button class="btn secondary" data-customer="${esc(c.ref)}">View</button></td></tr>`).join("")||'<tr><td colspan="4" class="empty">No matching customers.</td></tr>';document.querySelectorAll("[data-customer]").forEach(b=>b.onclick=()=>{let c=customers.find(x=>x.ref===b.dataset.customer);alert(`${c.name} · ${c.ref}\\nLinked demo applications: ${loans.filter(l=>l.customer===c.name).length}`)})}
+function renderLoans(){let q=($("loanSearch").value||"").toLowerCase(),f=$("loanFilter").value;let list=loans.filter(l=>(l.ref+" "+l.customer).toLowerCase().includes(q)&&(!f||l.status===f));$("loanRows").innerHTML=list.map(l=>`<tr><td>${esc(l.ref)}</td><td>${esc(l.customer)}</td><td>${money(l.amount)}</td><td>${statusTag(l.status)}</td><td><select data-status="${esc(l.ref)}" style="background:#0d0b17;color:white;border:1px solid #39324d;border-radius:7px;padding:7px"><option ${l.status==="Pending"?"selected":""}>Pending</option><option ${l.status==="Under Review"?"selected":""}>Under Review</option><option ${l.status==="Approved"?"selected":""}>Approved</option><option ${l.status==="Rejected"?"selected":""}>Rejected</option></select></td></tr>`).join("")||'<tr><td colspan="5" class="empty">No matching applications.</td></tr>';document.querySelectorAll("[data-status]").forEach(s=>s.onchange=()=>{let l=loans.find(x=>x.ref===s.dataset.status);if(l){l.status=s.value;saveAll();logActivity(`Status changed for ${l.ref} to ${l.status}`);renderAll()}})}
+function riskFor(l){let amt=Number(l.amount)||0;let label=amt>500000?"Higher amount band":amt>200000?"Mid amount band":"Lower amount band";return {label,score:amt>500000?"Review amount":amt>200000?"Standard review":"Basic review"}}
+function renderRisk(){let total=loans.length,high=loans.filter(l=>Number(l.amount)>500000).length;$("riskSummary").innerHTML=`<div class="card"><div class="metric">Applications listed</div><div class="metricval">${total}</div></div><div class="card"><div class="metric">Higher amount band</div><div class="metricval">${high}</div></div><div class="card"><div class="metric">Assessment method</div><div class="metricval" style="font-size:17px">Rule summary</div></div><div class="card"><div class="metric">Real credit score</div><div class="metricval" style="font-size:17px">Not available</div></div>`;$("riskRows").innerHTML=loans.map(l=>{let r=riskFor(l);return `<tr><td>${esc(l.ref)}</td><td>${esc(l.customer)}</td><td>${esc(r.score)}</td><td>${esc(r.label)}</td><td>${statusTag(l.status)}</td></tr>`}).join("")||'<tr><td colspan="5" class="empty">No demo applications.</td></tr>'}
+function renderReviews(){$("reviewCount").textContent=reviews.length+" ENTRIES";$("reviewHistory").innerHTML=reviews.slice().reverse().map(r=>`<div class="activity"><div class="dot"></div><div><b>${esc(r.ref)} · ${esc(r.stage)}</b><small>${esc(r.note)}</small><small>${esc(r.date)}</small></div></div>`).join("")||'<div class="empty">No review notes recorded.</div>'}
+function renderDocs(){$("docCount").textContent=docs.length+" ITEMS";$("docList").innerHTML=docs.map((d,i)=>`<div class="activity"><div class="dot"></div><div style="flex:1"><b>${esc(d.name)}</b><small>${esc(d.ref)} · ${esc(d.type)}</small><div style="margin-top:7px"><select data-doc="${i}" style="background:#0d0b17;color:white;border:1px solid #39324d;border-radius:7px;padding:7px"><option ${d.status==="Pending"?"selected":""}>Pending</option><option ${d.status==="Demo Checklist Complete"?"selected":""}>Demo Checklist Complete</option><option ${d.status==="Not Supplied"?"selected":""}>Not Supplied</option></select></div></div></div>`).join("")||'<div class="empty">No checklist items.</div>';document.querySelectorAll("[data-doc]").forEach(s=>s.onchange=()=>{docs[Number(s.dataset.doc)].status=s.value;saveAll();renderDocs()})}
+function renderAnalytics(){let total=loans.reduce((s,l)=>s+(Number(l.amount)||0),0),approved=loans.filter(l=>l.status==="Approved").length,pending=loans.filter(l=>l.status==="Pending"||l.status==="Under Review").length;$("analyticsMetrics").innerHTML=`<div class="card"><div class="metric">Applications</div><div class="metricval">${loans.length}</div></div><div class="card"><div class="metric">Approved demo records</div><div class="metricval">${approved}</div></div><div class="card"><div class="metric">Pending / review</div><div class="metricval">${pending}</div></div><div class="card"><div class="metric">Total listed amount</div><div class="metricval">${money(total)}</div></div>`;let states=["Approved","Under Review","Pending","Rejected"],max=Math.max(1,loans.length);$("analyticsBars").innerHTML=states.map(s=>{let n=loans.filter(l=>l.status===s).length;return `<div class="barrow"><span>${s}</span><div class="bar"><i style="width:${n/max*100}%"></i></div><b>${n}</b></div>`}).join("");$("analyticsNotes").innerHTML=`<p>Customer records: <b>${customers.length}</b></p><p>Officer notes: <b>${reviews.length}</b></p><p>Document checklist items: <b>${docs.length}</b></p><p>Amounts are totals of fictional applications, not a real loan book.</p>`}
+function generateReport(){let type=$("reportType").value,body="",title="";if(type==="portfolio"){title="Portfolio Summary";body=`<p>Applications: ${loans.length}</p><p>Customers: ${customers.length}</p><p>Total listed amount: ${money(loans.reduce((s,l)=>s+(Number(l.amount)||0),0))}</p><table><thead><tr><th>Reference</th><th>Customer</th><th>Amount</th><th>Status</th></tr></thead><tbody>${loans.map(l=>`<tr><td>${esc(l.ref)}</td><td>${esc(l.customer)}</td><td>${money(l.amount)}</td><td>${esc(l.status)}</td></tr>`).join("")}</tbody></table>`}else if(type==="customers"){title="Customer Directory";body=`<table><thead><tr><th>Name</th><th>Reference</th><th>Applications</th></tr></thead><tbody>${customers.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.ref)}</td><td>${loans.filter(l=>l.customer===c.name).length}</td></tr>`).join("")}</tbody></table>`}else if(type==="reviews"){title="Officer Review Activity";body=reviews.map(r=>`<p><b>${esc(r.ref)} — ${esc(r.stage)}</b><br>${esc(r.note)}<br><small>${esc(r.date)}</small></p>`).join("")||"<p>No review activity.</p>"}else{title="Document Checklist";body=docs.map(d=>`<p><b>${esc(d.ref)} — ${esc(d.name)}</b><br>${esc(d.type)} · ${esc(d.status)}</p>`).join("")||"<p>No checklist items.</p>"}$("reportPreview").innerHTML=`<div class="eyebrow">GRAMFIN AI · DEMONSTRATION REPORT</div><h2>${title}</h2><p class="muted">Generated ${new Date().toLocaleString("en-IN")}</p><div class="notice">FICTIONAL LOCAL DEMO DATA — NOT AN OFFICIAL BANK DOCUMENT</div>${body}<p class="muted">Generated on this device. No server verification performed.</p>`}
+function renderAll(){renderDashboard();renderCustomers();renderLoans();renderRisk();renderReviews();renderDocs();renderAnalytics()}
+function modal(title,body){$("modalTitle").textContent=title;$("modalBody").innerHTML=body;$("modal").style.display="flex"}
+$("closeModal").onclick=()=>$("modal").style.display="none";
+$("addCustomerBtn").onclick=()=>modal("Add fictional customer",`<div class="field"><label>Display name</label><input id="newName" placeholder="Sample Person"></div><div class="field"><label>Reference</label><input id="newRef" placeholder="CUS-1004"></div><button class="btn" id="saveCustomer">Save customer</button>`);
+$("addLoanBtn").onclick=()=>modal("Add fictional application",`<div class="field"><label>Loan reference</label><input id="newLoanRef" placeholder="GF-1004"></div><div class="field"><label>Customer name</label><input id="newLoanCustomer" placeholder="Sample Person"></div><div class="field"><label>Amount (₹)</label><input id="newLoanAmount" type="number" min="1" placeholder="100000"></div><button class="btn" id="saveLoan">Save application</button>`);
+document.addEventListener("click",e=>{if(e.target.id==="saveCustomer"){let name=$("newName").value.trim(),ref=$("newRef").value.trim();if(!name||!ref)return alert("Enter both fields.");if(customers.some(c=>c.ref===ref))return alert("Reference already exists.");customers.push({name,ref});saveAll();logActivity("Added fictional customer "+ref);$("modal").style.display="none";renderAll()}if(e.target.id==="saveLoan"){let ref=$("newLoanRef").value.trim(),customer=$("newLoanCustomer").value.trim(),amount=Number($("newLoanAmount").value);if(!ref||!customer||amount<=0)return alert("Enter valid demo values.");if(loans.some(l=>l.ref===ref))return alert("Reference already exists.");loans.push({ref,customer,amount,status:"Pending"});saveAll();logActivity("Added fictional application "+ref);$("modal").style.display="none";renderAll()}});
+$("customerSearch").oninput=renderCustomers;$("loanSearch").oninput=renderLoans;$("loanFilter").onchange=renderLoans;
+$("runRisk").onclick=()=>{renderRisk();logActivity("Ran illustrative risk summary");renderDashboard()};
+$("calcEmi").onclick=()=>{let p=Number($("emiPrincipal").value),annual=Number($("emiRate").value),years=Number($("emiYears").value);if(p<=0||annual<0||years<=0)return $("emiResult").textContent="Enter valid positive amount and tenure.";let r=annual/1200,n=years*12,emi=r===0?p/n:p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);$("emiResult").innerHTML=`Estimated monthly EMI: <b>${money(emi)}</b><br>Total payment: ${money(emi*n)}<br>Estimated interest: ${money(emi*n-p)}<br><small class="muted">Illustrative estimate; lender fees and terms are not included.</small>`};
+$("calcCash").onclick=()=>{let i=Number($("cashIncome").value),e=Number($("cashExpenses").value),c=Number($("cashCommit").value);if(i<=0||e<0||c<0)return $("cashResult").textContent="Enter valid values.";let a=i-e-c;$("cashResult").innerHTML=`Remaining monthly amount: <b>${money(a)}</b><br>Expenses + commitments: ${((e+c)/i*100).toFixed(1)}% of entered income.<br><small class="muted">Not an eligibility decision.</small>`};
+$("saveReview").onclick=()=>{let ref=$("reviewRef").value.trim(),note=$("reviewNote").value.trim();if(!ref||!note)return $("reviewMessage").textContent="Enter a reference and note.";reviews.push({ref,note,stage:$("reviewStage").value,date:new Date().toLocaleString("en-IN")});saveAll();logActivity("Saved review note for "+ref);$("reviewNote").value="";$("reviewMessage").textContent="Demo review note saved on this device.";renderAll()};
+$("addDoc").onclick=()=>{let ref=$("docRef").value.trim(),name=$("docName").value.trim();if(!ref||!name)return $("docMessage").textContent="Enter a reference and label.";docs.push({ref,name,type:$("docType").value,status:"Pending"});saveAll();logActivity("Added checklist item for "+ref);$("docName").value="";$("docMessage").textContent="Checklist item added.";renderAll()};
+$("refreshAnalytics").onclick=renderAnalytics;$("generateReport").onclick=generateReport;$("printReport").onclick=()=>{generateReport();window.print()};
+$("sendChat").onclick=()=>{let q=$("chatInput").value.trim();if(!q)return;let low=q.toLowerCase(),answer="I can help explain the demo workspace. Try asking about loans, customers, reports, EMI, documents or analytics.";if(low.includes("emi"))answer="Open Financial Calculators to estimate a monthly EMI using principal, annual rate and tenure.";else if(low.includes("loan"))answer="Open Loan Register to add fictional applications, search records and change demo statuses.";else if(low.includes("customer"))answer="Open Customer Directory to add and search fictional customer profiles.";else if(low.includes("report")||low.includes("pdf"))answer="Open Report Centre, choose a summary, generate its preview, then use Print / Save PDF.";else if(low.includes("risk")||low.includes("credit"))answer="Credit Risk Intelligence displays transparent amount-band labels only. It is not a credit score or lending recommendation.";else if(low.includes("document"))answer="Document Register stores checklist labels and status only; it does not upload or verify files.";else if(low.includes("analytics"))answer="Portfolio Analytics summarizes fictional records stored in this browser.";let box=$("chatMessages");box.innerHTML+=`<div class="activity"><div class="dot"></div><div><b>You</b><small>${esc(q)}</small></div></div><div class="activity"><div class="dot"></div><div><b>GRAMFIN Assistant</b><small>${esc(answer)}</small></div></div>`;$("chatInput").value="";box.scrollTop=box.scrollHeight};
+$("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("sendChat").click()});
+$("exportData").onclick=()=>{let data={customers,loans,reviews,docs,activity};let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="gramfin-demo-backup.json";a.click();URL.revokeObjectURL(url);$("settingsMessage").textContent="Demo backup export requested."};
+$("resetData").onclick=()=>{if(!confirm("Reset all GRAMFIN demo records on this browser? This cannot be undone."))return;["gramfin_customers","gramfin_loans","gramfin_reviews","gramfin_docs","gramfin_activity"].forEach(k=>localStorage.removeItem(k));customers=[];loans=[];reviews=[];docs=[];activity=[];renderAll();$("settingsMessage").textContent="Local demo records reset."};
+if(!activity.length)logActivity("Unified workspace initialized");
 renderAll();
- function calculateEMI(){
- const p=Number(document.getElementById("emiPrincipal").value);
- const annual=Number(document.getElementById("emiRate").value);
- const years=Number(document.getElementById("emiYears").value);
- const result=document.getElementById("emiResult");
-
- if(!Number.isFinite(p)||!Number.isFinite(annual)||
- !Number.isFinite(years)||p<=0||annual<0||years<=0){
-  result.textContent="Enter valid loan details.";
-  return;
- }
-
- const n=years*12;
- const r=annual/1200;
- const emi=r===0?p/n:p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
- const total=emi*n;
-
- result.innerHTML=`
- <div class="card" style="margin-top:15px">
-  <div class="metric-label">Estimated monthly EMI</div>
-  <div class="metric">₹${emi.toLocaleString("en-IN",{maximumFractionDigits:2})}</div>
-  <p>Total repayment: ₹${total.toLocaleString("en-IN",{maximumFractionDigits:2})}</p>
-  <p>Total interest: ₹${(total-p).toLocaleString("en-IN",{maximumFractionDigits:2})}</p>
-  <p class="metric-label">Illustrative estimate. Actual bank terms and charges may differ.</p>
- </div>`;
- }
- document.querySelector("main").insertAdjacentHTML("afterbegin",`
-<section class="section" id="emi">
- <div class="card">
-  <div class="panel-title">✧ EMI Calculator</div>
-  <p class="metric-label">Estimated monthly loan repayment</p>
-  <label>Loan Amount (₹)</label>
-  <input id="emiPrincipal" type="number" min="1" placeholder="500000">
-  <label>Annual Interest Rate (%)</label>
-  <input id="emiRate" type="number" min="0" step="0.01" placeholder="9">
-  <label>Duration (Years)</label>
-  <input id="emiYears" type="number" min="1" placeholder="5">
-  <button class="action" onclick="calculateEMI()">Calculate EMI</button>
-  <div id="emiResult"></div>
- </div>
-</section>
-`);
- document.querySelector(".nav").insertAdjacentHTML(
- "beforeend",
- '<button onclick="showPage(\'emi\',this)">◉ EMI Calculator</button>'
-);
-
-document.querySelector(".mobile-nav").insertAdjacentHTML(
- "beforeend",
- '<button onclick="showPage(\'emi\')">◉<br>EMI</button>'
-);
- const loanSection=document.getElementById("loans");
-
-loanSection.insertAdjacentHTML("afterbegin",`
- <div class="card" style="margin-bottom:18px">
-  <div class="panel-title">Advanced Application Tracking</div>
-  <input id="loanSearch" placeholder="Search customer or application ID..."
-   oninput="renderAdvancedLoans()">
-  <select id="loanFilter" onchange="renderAdvancedLoans()">
-   <option value="All">All Applications</option>
-   <option value="Pending">Pending</option>
-   <option value="Under Review">Under Review</option>
-   <option value="Approved">Approved</option>
-   <option value="Rejected">Rejected</option>
-  </select>
-  <p class="metric-label">Search, filter and update demo loan applications.</p>
- </div>
-`);
- function renderAdvancedLoans(){
- const search=document.getElementById("loanSearch").value.toLowerCase();
- const filter=document.getElementById("loanFilter").value;
- const rows=loans.filter(l=>{
-  const matches=(l.customer+" "+l.ref).toLowerCase().includes(search);
-  return matches&&(filter==="All"||l.status===filter);
- });
- const body=document.getElementById("loanTable");
- body.innerHTML=rows.map(l=>`
-  <tr>
-   <td>${safe(l.ref)}</td>
-   <td>${safe(l.customer)}</td>
-   <td>₹${Number(l.amount).toLocaleString("en-IN")}</td>
-   <td>${safe(l.type)}</td>
-   <td>
-    <select onchange="updateLoanStatus('${safe(l.ref)}',this.value)">
-     ${["Pending","Under Review","Approved","Rejected"].map(s=>
-      `<option ${l.status===s?"selected":""}>${s}</option>`
-     ).join("")}
-    </select>
-   </td>
-  </tr>
- `).join("")||"<tr><td colspan='5'>No matching applications.</td></tr>";
-}
-
-function updateLoanStatus(ref,status){
- const loan=loans.find(l=>l.ref===ref);
- if(!loan)return;
- loan.status=status;
- saveData();
- renderAll();
- renderAdvancedLoans();
- alert("Demo application status updated.");
-}
- document.getElementById("customers").insertAdjacentHTML("afterbegin",`
- <div class="card" style="margin-bottom:18px">
-  <div class="panel-title">Customer Intelligence</div>
-  <input id="customerSearch" placeholder="Search customer name or reference..." oninput="renderCustomerProfiles()">
-  <p class="metric-label">View customer profiles and linked demo applications.</p>
- </div>
-`);
- function renderCustomerProfiles(){
- const q=document.getElementById("customerSearch").value.toLowerCase();
- const list=customers.filter(c=>(c.name+" "+c.ref).toLowerCase().includes(q));
- const target=document.getElementById("customerTable");
- target.innerHTML=list.map(c=>{
-  const linked=loans.filter(l=>l.customer===c.name);
-  return `<tr>
-   <td>${safe(c.name)}</td>
-   <td>${safe(c.ref)}</td>
-   <td>${linked.length} applications</td>
-   <td><button class="secondary" onclick="viewCustomer('${safe(c.ref)}')">View Profile</button></td>
-  </tr>`;
- }).join("")||"<tr><td colspan='4'>No matching customers.</td></tr>";
-}
-
-function viewCustomer(ref){
- const c=customers.find(x=>x.ref===ref);
- if(!c)return;
- const linked=loans.filter(l=>l.customer===c.name);
- alert(
-  "CUSTOMER PROFILE — DEMO\n\n"+
-  "Name: "+c.name+"\n"+
-  "Reference: "+c.ref+"\n"+
-  "Loan applications: "+linked.length+"\n\n"+
-  linked.map(l=>l.ref+" — "+l.type+" — ₹"+l.amount+" — "+l.status).join("\n")
- );
-}
- const previousRenderAll=renderAll;
-
-renderAll=function(){
- previousRenderAll();
- renderCustomerProfiles();
-};
-
-renderCustomerProfiles();
- document.querySelector("#dashboard").insertAdjacentHTML("beforeend",`
- <div class="card" style="margin-top:20px">
-  <div class="panel-title">✧ Advanced Analytics</div>
-  <p class="metric-label">Live statistics from local demo records</p>
-  <div class="grid">
-   <div class="card">
-    <div class="metric-label">Approved</div>
-    <div class="metric" id="approvedStat">0</div>
-   </div>
-   <div class="card">
-    <div class="metric-label">Rejected</div>
-    <div class="metric" id="rejectedStat">0</div>
-   </div>
-   <div class="card">
-    <div class="metric-label">Under Review</div>
-    <div class="metric" id="reviewStat">0</div>
-   </div>
-   <div class="card">
-    <div class="metric-label">Portfolio Value</div>
-    <div class="metric" id="portfolioStat">₹0</div>
-   </div>
-  </div>
-  <div class="panel-title">Application Distribution</div>
-  <div id="analyticsBars"></div>
-  <p class="metric-label">These figures describe demo records only, not a real bank portfolio.</p>
- </div>
-`);
- function renderAnalytics(){
- const count=status=>loans.filter(l=>l.status===status).length;
- const approved=count("Approved");
- const rejected=count("Rejected");
- const review=count("Under Review");
- const pending=count("Pending");
- const portfolio=loans.reduce((sum,l)=>sum+Number(l.amount||0),0);
-
- document.getElementById("approvedStat").textContent=approved;
- document.getElementById("rejectedStat").textContent=rejected;
- document.getElementById("reviewStat").textContent=review;
- document.getElementById("portfolioStat").textContent=
-  "₹"+portfolio.toLocaleString("en-IN");
-
- const values=[
-  ["Approved",approved],
-  ["Rejected",rejected],
-  ["Under Review",review],
-  ["Pending",pending]
- ];
- const max=Math.max(1,...values.map(x=>x[1]));
-
- document.getElementById("analyticsBars").innerHTML=
- values.map(([name,value])=>`
-  <div style="margin:14px 0">
-   <div class="activity">
-    <span>${name}</span><b>${value}</b>
-   </div>
-   <div style="height:10px;background:#302044;border-radius:10px;overflow:hidden">
-    <div style="height:100%;width:${value/max*100}%;background:linear-gradient(90deg,#713cff,#d18aff);border-radius:10px"></div>
-   </div>
-  </div>
- `).join("");
- }
- const oldAnalyticsRenderAll=renderAll;
-
-renderAll=function(){
- oldAnalyticsRenderAll();
- renderAnalytics();
-};
-
-renderAnalytics();
- document.getElementById("reports").insertAdjacentHTML("afterbegin",`
- <div class="card" style="margin-bottom:18px">
-  <div class="panel-title">✧ Professional Report Centre</div>
-  <p class="metric-label">Create printable reports from fictional demo records.</p>
-  <label>Report Type</label>
-  <select id="reportType">
-   <option value="portfolio">Loan Portfolio Report</option>
-   <option value="customers">Customer Directory Report</option>
-   <option value="applications">Loan Applications Report</option>
-   <option value="analytics">Financial Analytics Report</option>
-  </select>
-  <button class="action" onclick="generateProfessionalReport()">Generate Report</button>
-  <button class="secondary" onclick="printProfessionalReport()">Print / Save PDF</button>
- </div>
- <div id="professionalReport"></div>
-`);
- function generateProfessionalReport(){
- const type=document.getElementById("reportType").value;
- const area=document.getElementById("professionalReport");
- const date=new Date().toLocaleString("en-IN");
- let title="",rows="";
-
- if(type==="portfolio"){
-  title="Loan Portfolio Report";
-  rows=loans.map(l=>`<tr><td>${safe(l.ref)}</td><td>${safe(l.customer)}</td><td>₹${Number(l.amount).toLocaleString("en-IN")}</td><td>${safe(l.status)}</td></tr>`).join("");
- }else if(type==="customers"){
-  title="Customer Directory Report";
-  rows=customers.map(c=>`<tr><td>${safe(c.name)}</td><td>${safe(c.ref)}</td></tr>`).join("");
- }else if(type==="applications"){
-  title="Loan Applications Report";
-  rows=loans.map(l=>`<tr><td>${safe(l.ref)}</td><td>${safe(l.customer)}</td><td>₹${Number(l.amount).toLocaleString("en-IN")}</td><td>${safe(l.status)}</td></tr>`).join("");
- }else{
-  title="Financial Analytics Report";
-  const total=loans.reduce((s,l)=>s+Number(l.amount||0),0);
-  rows=`<tr><td>Total applications</td><td>${loans.length}</td></tr>
-  <tr><td>Total portfolio value</td><td>₹${total.toLocaleString("en-IN")}</td></tr>
-  <tr><td>Total customers</td><td>${customers.length}</td></tr>`;
- }
-
- area.innerHTML=`
- <div class="card" style="padding:24px">
-  <h2 style="color:#a78bfa">GRAMFIN AI</h2>
-  <h3>${title}</h3>
-  <p>Generated: ${date}</p>
-  <p>DEMO REPORT — NOT AN OFFICIAL BANK DOCUMENT</p>
-  <table style="width:100%;border-collapse:collapse">
-   <tbody>${rows||"<tr><td>No demo records available.</td></tr>"}</tbody>
-  </table>
-  <p>Generated from locally stored demonstration data.</p>
- </div>`;
-}
-
-function printProfessionalReport(){
- if(!document.getElementById("professionalReport").innerHTML.trim()){
-  alert("Generate a report first.");
-  return;
- }
- window.print();
-}
- function calculateCreditRisk(loan){
- const amount=Number(loan.amount)||0;
- const status=String(loan.status||"").toLowerCase();
- let score=50;
-
- if(amount>1000000) score-=10;
- if(amount>500000) score-=5;
- if(status==="approved") score+=10;
- if(status==="rejected") score-=15;
- if(status==="under review") score+=0;
-
- score=Math.max(0,Math.min(100,score));
-
- let level="Medium";
- if(score>=70) level="Low";
- if(score<40) level="High";
-
- return {score,level};
-}
-
-function runBankingIntelligence(){
- const area=document.getElementById("professionalReport");
- if(!area){
-  alert("Report Centre not found.");
-  return;
- }
-
- const rows=loans.map(l=>{
-  const risk=calculateCreditRisk(l);
-  return `<tr>
-   <td>${safe(l.ref)}</td>
-   <td>${safe(l.customer)}</td>
-   <td>${risk.score}/100</td>
-   <td>${risk.level}</td>
-   <td>${safe(l.status)}</td>
-  </tr>`;
- }).join("");
-
- area.innerHTML=`
- <div class="card">
-  <h2 style="color:#a78bfa">GRAMFIN AI</h2>
-  <h3>Credit Risk Intelligence</h3>
-  <p>SIMULATED DEMO ASSESSMENT</p>
-  <table style="width:100%;border-collapse:collapse">
-   <thead><tr>
-    <th>Loan Ref</th><th>Customer</th>
-    <th>Score</th><th>Risk</th><th>Status</th>
-   </tr></thead>
-   <tbody>${rows||"<tr><td colspan='5'>No demo loans found.</td></tr>"}</tbody>
-  </table>
-  <p>Scores are illustrative and must not be used for real lending decisions.</p>
- </div>`;
-}
- document.getElementById("reports").insertAdjacentHTML("afterbegin",`
- <div class="card" style="margin-bottom:18px">
-  <h3 style="color:#a78bfa">✧ Banking Intelligence</h3>
-  <p class="metric-label">Simulated credit-risk assessment</p>
-  <button class="action" onclick="runBankingIntelligence()">
-   Run Risk Assessment
-  </button>
- </div>
-`);
- function calculateEligibility(){
- const income=Number(document.getElementById("gfIncome").value);
- const expenses=Number(document.getElementById("gfExpenses").value);
- const emi=Number(document.getElementById("gfExisting").value);
- const requested=Number(document.getElementById("gfRequested").value);
- const result=document.getElementById("gfEligibilityResult");
-
- if([income,expenses,emi,requested].some(v=>!Number.isFinite(v)||v<0)||income<=0||requested<=0){
-  result.innerHTML="Enter valid positive income and loan values.";
-  return;
- }
-
- const available=income-expenses-emi;
- const capacity=Math.max(0,available*0.4);
- const ratio=(expenses+emi)/income*100;
-
- let label="Review";
- if(available<=0) label="Insufficient demo cash flow";
- else if(requested<=capacity) label="Within illustrative limit";
-
- result.innerHTML=`
- <h3>Eligibility Simulation</h3>
- <p>Monthly available income: ₹${available.toLocaleString("en-IN")}</p>
- <p>Illustrative monthly capacity: ₹${capacity.toLocaleString("en-IN")}</p>
- <p>Expense and existing EMI ratio: ${ratio.toFixed(1)}%</p>
- <h3 style="color:#a78bfa">${label}</h3>
- <p>Requested amount: ₹${requested.toLocaleString("en-IN")}</p>
- <small>Demo calculation only. Not a lending decision.</small>`;
- }
- document.getElementById("reports").insertAdjacentHTML("afterbegin",`
- <div class="card" style="margin-bottom:18px">
-  <h3 style="color:#a78bfa">✧ Smart Loan Eligibility</h3>
-  <p class="metric-label">Illustrative financial assessment</p>
-
-  <label>Monthly Income (₹)</label>
-  <input id="gfIncome" type="number" placeholder="50000">
-
-  <label>Monthly Expenses (₹)</label>
-  <input id="gfExpenses" type="number" placeholder="15000">
-
-  <label>Existing Monthly EMI (₹)</label>
-  <input id="gfExisting" type="number" placeholder="5000">
-
-  <label>Requested Loan Amount (₹)</label>
-  <input id="gfRequested" type="number" placeholder="300000">
-
-  <button class="action" onclick="calculateEligibility()">
-   Calculate Eligibility
-  </button>
-  <div id="gfEligibilityResult" style="margin-top:18px"></div>
- </div>
-`);
- function saveOfficerReview(){
- const ref=document.getElementById("gfReviewRef").value.trim();
- const note=document.getElementById("gfReviewNote").value.trim();
- const decision=document.getElementById("gfReviewDecision").value;
- const output=document.getElementById("gfReviewResult");
-
- if(!ref||!note){
-  output.textContent="Enter a loan reference and review note.";
-  return;
- }
-
- const reviews=JSON.parse(localStorage.getItem("gf_reviews")||"[]");
- reviews.push({
-  ref,
-  note,
-  decision,
-  date:new Date().toLocaleString("en-IN")
- });
- localStorage.setItem("gf_reviews",JSON.stringify(reviews));
-
- output.textContent="Demo review saved successfully.";
- document.getElementById("gfReviewNote").value="";
- renderOfficerHistory();
-}
-
-function renderOfficerHistory(){
- const area=document.getElementById("gfOfficerHistory");
- if(!area)return;
-
- const reviews=JSON.parse(localStorage.getItem("gf_reviews")||"[]");
- area.innerHTML=reviews.slice().reverse().map(r=>`
-  <div style="padding:12px;border-bottom:1px solid #444">
-   <b>${safe(r.ref)}</b> — ${safe(r.decision)}
-   <p>${safe(r.note)}</p>
-   <small>${safe(r.date)}</small>
-  </div>
- `).join("")||"No demo reviews recorded.";
-}
- document.getElementById("reports").insertAdjacentHTML("afterbegin",`
- <div class="card" style="margin-bottom:18px">
-  <h3 style="color:#a78bfa">✧ Officer Review Workspace</h3>
-  <p class="metric-label">Internal demonstration review</p>
-
-  <label>Loan Reference</label>
-  <input id="gfReviewRef" placeholder="Example: GF-1001">
-
-  <label>Review Notes</label>
-  <textarea id="gfReviewNote" placeholder="Enter fictional review notes"></textarea>
-
-  <label>Review Outcome</label>
-  <select id="gfReviewDecision">
-   <option>Pending Review</option>
-   <option>Further Information Required</option>
-   <option>Demo Approved</option>
-   <option>Demo Declined</option>
-  </select>
-
-  <button class="action" onclick="saveOfficerReview()">
-   Save Review
-  </button>
-
-  <p id="gfReviewResult"></p>
-
-  <h3>Review Activity Timeline</h3>
-  <div id="gfOfficerHistory"></div>
- </div>
-`);
-renderOfficerHistory();
- function saveDemoDocument(){
- const ref=document.getElementById("gfDocRef").value.trim();
- const name=document.getElementById("gfDocName").value.trim();
- const type=document.getElementById("gfDocType").value;
-
- if(!ref||!name){
-  alert("Enter a loan reference and document name.");
-  return;
- }
-
- const docs=JSON.parse(localStorage.getItem("gf_documents")||"[]");
- docs.push({
-  ref,name,type,
-  status:"Pending Review",
-  date:new Date().toLocaleString("en-IN")
- });
- localStorage.setItem("gf_documents",JSON.stringify(docs));
-
- document.getElementById("gfDocName").value="";
- renderDemoDocuments();
-}
-
-function updateDemoDocument(index,status){
- const docs=JSON.parse(localStorage.getItem("gf_documents")||"[]");
- if(!docs[index])return;
- docs[index].status=status;
- localStorage.setItem("gf_documents",JSON.stringify(docs));
- renderDemoDocuments();
-}
-
-function renderDemoDocuments(){
- const area=document.getElementById("gfDocumentList");
- if(!area)return;
-
- const docs=JSON.parse(localStorage.getItem("gf_documents")||"[]");
- area.innerHTML=docs.map((d,i)=>`
-  <div style="padding:12px;border-bottom:1px solid #444">
-   <b>${safe(d.name)}</b>
-   <p>${safe(d.ref)} · ${safe(d.type)}</p>
-   <p>${safe(d.status)}</p>
-   <select onchange="updateDemoDocument(${i},this.value)">
-    <option ${d.status==="Pending Review"?"selected":""}>Pending Review</option>
-    <option ${d.status==="Demo Verified"?"selected":""}>Demo Verified</option>
-    <option ${d.status==="Demo Rejected"?"selected":""}>Demo Rejected</option>
-   </select>
-  </div>
- `).join("")||"No demo documents added.";
-}
- document.getElementById("reports").insertAdjacentHTML("afterbegin",`
- <div class="card" style="margin-bottom:18px">
-  <h3 style="color:#a78bfa">✧ Document Management Centre</h3>
-  <p class="metric-label">Fictional demo document register</p>
-
-  <label>Loan Reference</label>
-  <input id="gfDocRef" placeholder="GF-1001">
-
-  <label>Document Name</label>
-  <input id="gfDocName" placeholder="Example: Income Proof">
-
-  <label>Document Category</label>
-  <select id="gfDocType">
-   <option>Identity Record</option>
-   <option>Address Record</option>
-   <option>Income Record</option>
-   <option>Bank Statement Record</option>
-   <option>Other</option>
-  </select>
-
-  <button class="action" onclick="saveDemoDocument()">
-   Add Document Record
-  </button>
-
-  <h3>Document Register</h3>
-  <div id="gfDocumentList"></div>
- </div>
-`);
-renderDemoDocuments();
- function renderCommandCentre(){
- const area=document.getElementById("gfCommandStats");
- if(!area)return;
-
- const total=loans.length;
- const approved=loans.filter(l=>
-  String(l.status).toLowerCase()==="approved"
- ).length;
- const pending=loans.filter(l=>
-  String(l.status).toLowerCase().includes("review")
- ).length;
-
- const portfolio=loans.reduce((sum,l)=>
-  sum+(Number(l.amount)||0),0);
-
- const reviews=JSON.parse(
-  localStorage.getItem("gf_reviews")||"[]"
- );
- const docs=JSON.parse(
-  localStorage.getItem("gf_documents")||"[]"
- );
-
- area.innerHTML=`
-  <div class="grid">
-   <div class="card">
-    <p>Total Applications</p>
-    <h2>${total}</h2>
-   </div>
-   <div class="card">
-    <p>Approved Demo Loans</p>
-    <h2>${approved}</h2>
-   </div>
-   <div class="card">
-    <p>Pending Reviews</p>
-    <h2>${pending}</h2>
-   </div>
-   <div class="card">
-    <p>Portfolio Value</p>
-    <h2>₹${portfolio.toLocaleString("en-IN")}</h2>
-   </div>
-   <div class="card">
-    <p>Officer Reviews</p>
-    <h2>${reviews.length}</h2>
-   </div>
-   <div class="card">
-    <p>Document Records</p>
-    <h2>${docs.length}</h2>
-   </div>
-  </div>
- `;
- }
- document.getElementById("reports").insertAdjacentHTML("afterbegin",`
- <div class="card" style="margin-bottom:18px">
-  <h2 style="color:#a78bfa">✧ GRAMFIN AI</h2>
-  <h3>Executive Command Centre</h3>
-  <p class="metric-label">Banking intelligence overview</p>
-  <div id="gfCommandStats"></div>
-
-  <h3 style="margin-top:20px">Quick Access</h3>
-  <button class="action" onclick="runBankingIntelligence()">
-   Credit Risk Intelligence
-  </button>
-  <button class="action" onclick="renderOfficerHistory()">
-   Officer Activity
-  </button>
-  <button class="action" onclick="renderDemoDocuments()">
-   Document Register
-  </button>
- </div>
-`);
-renderCommandCentre();
 </script>
 </body>
 </html>
