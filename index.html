@@ -512,6 +512,23 @@ document.querySelector(".mobile-nav").insertAdjacentHTML(
  "beforeend",
  '<button onclick="showPage(\'emi\')">◉<br>EMI</button>'
 );
+ const loanSection=document.getElementById("loans");
+
+loanSection.insertAdjacentHTML("afterbegin",`
+ <div class="card" style="margin-bottom:18px">
+  <div class="panel-title">Advanced Application Tracking</div>
+  <input id="loanSearch" placeholder="Search customer or application ID..."
+   oninput="renderAdvancedLoans()">
+  <select id="loanFilter" onchange="renderAdvancedLoans()">
+   <option value="All">All Applications</option>
+   <option value="Pending">Pending</option>
+   <option value="Under Review">Under Review</option>
+   <option value="Approved">Approved</option>
+   <option value="Rejected">Rejected</option>
+  </select>
+  <p class="metric-label">Search, filter and update demo loan applications.</p>
+ </div>
+`);
 </script>
 </body>
 </html>
