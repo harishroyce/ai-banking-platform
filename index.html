@@ -795,6 +795,58 @@ function runBankingIntelligence(){
   </button>
  </div>
 `);
+ function calculateEligibility(){
+ const income=Number(document.getElementById("gfIncome").value);
+ const expenses=Number(document.getElementById("gfExpenses").value);
+ const emi=Number(document.getElementById("gfExisting").value);
+ const requested=Number(document.getElementById("gfRequested").value);
+ const result=document.getElementById("gfEligibilityResult");
+
+ if([income,expenses,emi,requested].some(v=>!Number.isFinite(v)||v<0)||income<=0||requested<=0){
+  result.innerHTML="Enter valid positive income and loan values.";
+  return;
+ }
+
+ const available=income-expenses-emi;
+ const capacity=Math.max(0,available*0.4);
+ const ratio=(expenses+emi)/income*100;
+
+ let label="Review";
+ if(available<=0) label="Insufficient demo cash flow";
+ else if(requested<=capacity) label="Within illustrative limit";
+
+ result.innerHTML=`
+ <h3>Eligibility Simulation</h3>
+ <p>Monthly available income: ₹${available.toLocaleString("en-IN")}</p>
+ <p>Illustrative monthly capacity: ₹${capacity.toLocaleString("en-IN")}</p>
+ <p>Expense and existing EMI ratio: ${ratio.toFixed(1)}%</p>
+ <h3 style="color:#a78bfa">${label}</h3>
+ <p>Requested amount: ₹${requested.toLocaleString("en-IN")}</p>
+ <small>Demo calculation only. Not a lending decision.</small>`;
+ }
+ document.getElementById("reports").insertAdjacentHTML("afterbegin",`
+ <div class="card" style="margin-bottom:18px">
+  <h3 style="color:#a78bfa">✧ Smart Loan Eligibility</h3>
+  <p class="metric-label">Illustrative financial assessment</p>
+
+  <label>Monthly Income (₹)</label>
+  <input id="gfIncome" type="number" placeholder="50000">
+
+  <label>Monthly Expenses (₹)</label>
+  <input id="gfExpenses" type="number" placeholder="15000">
+
+  <label>Existing Monthly EMI (₹)</label>
+  <input id="gfExisting" type="number" placeholder="5000">
+
+  <label>Requested Loan Amount (₹)</label>
+  <input id="gfRequested" type="number" placeholder="300000">
+
+  <button class="action" onclick="calculateEligibility()">
+   Calculate Eligibility
+  </button>
+  <div id="gfEligibilityResult" style="margin-top:18px"></div>
+ </div>
+`);
 </script>
 </body>
 </html>
