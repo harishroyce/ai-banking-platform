@@ -915,6 +915,83 @@ function renderOfficerHistory(){
  </div>
 `);
 renderOfficerHistory();
+ function saveDemoDocument(){
+ const ref=document.getElementById("gfDocRef").value.trim();
+ const name=document.getElementById("gfDocName").value.trim();
+ const type=document.getElementById("gfDocType").value;
+
+ if(!ref||!name){
+  alert("Enter a loan reference and document name.");
+  return;
+ }
+
+ const docs=JSON.parse(localStorage.getItem("gf_documents")||"[]");
+ docs.push({
+  ref,name,type,
+  status:"Pending Review",
+  date:new Date().toLocaleString("en-IN")
+ });
+ localStorage.setItem("gf_documents",JSON.stringify(docs));
+
+ document.getElementById("gfDocName").value="";
+ renderDemoDocuments();
+}
+
+function updateDemoDocument(index,status){
+ const docs=JSON.parse(localStorage.getItem("gf_documents")||"[]");
+ if(!docs[index])return;
+ docs[index].status=status;
+ localStorage.setItem("gf_documents",JSON.stringify(docs));
+ renderDemoDocuments();
+}
+
+function renderDemoDocuments(){
+ const area=document.getElementById("gfDocumentList");
+ if(!area)return;
+
+ const docs=JSON.parse(localStorage.getItem("gf_documents")||"[]");
+ area.innerHTML=docs.map((d,i)=>`
+  <div style="padding:12px;border-bottom:1px solid #444">
+   <b>${safe(d.name)}</b>
+   <p>${safe(d.ref)} · ${safe(d.type)}</p>
+   <p>${safe(d.status)}</p>
+   <select onchange="updateDemoDocument(${i},this.value)">
+    <option ${d.status==="Pending Review"?"selected":""}>Pending Review</option>
+    <option ${d.status==="Demo Verified"?"selected":""}>Demo Verified</option>
+    <option ${d.status==="Demo Rejected"?"selected":""}>Demo Rejected</option>
+   </select>
+  </div>
+ `).join("")||"No demo documents added.";
+}
+ document.getElementById("reports").insertAdjacentHTML("afterbegin",`
+ <div class="card" style="margin-bottom:18px">
+  <h3 style="color:#a78bfa">✧ Document Management Centre</h3>
+  <p class="metric-label">Fictional demo document register</p>
+
+  <label>Loan Reference</label>
+  <input id="gfDocRef" placeholder="GF-1001">
+
+  <label>Document Name</label>
+  <input id="gfDocName" placeholder="Example: Income Proof">
+
+  <label>Document Category</label>
+  <select id="gfDocType">
+   <option>Identity Record</option>
+   <option>Address Record</option>
+   <option>Income Record</option>
+   <option>Bank Statement Record</option>
+   <option>Other</option>
+  </select>
+
+  <button class="action" onclick="saveDemoDocument()">
+   Add Document Record
+  </button>
+
+  <h3>Document Register</h3>
+  <div id="gfDocumentList"></div>
+ </div>
+`);
+renderDemoDocuments();
 </script>
 </body>
 </html>
