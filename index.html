@@ -992,6 +992,77 @@ function renderDemoDocuments(){
  </div>
 `);
 renderDemoDocuments();
+ function renderCommandCentre(){
+ const area=document.getElementById("gfCommandStats");
+ if(!area)return;
+
+ const total=loans.length;
+ const approved=loans.filter(l=>
+  String(l.status).toLowerCase()==="approved"
+ ).length;
+ const pending=loans.filter(l=>
+  String(l.status).toLowerCase().includes("review")
+ ).length;
+
+ const portfolio=loans.reduce((sum,l)=>
+  sum+(Number(l.amount)||0),0);
+
+ const reviews=JSON.parse(
+  localStorage.getItem("gf_reviews")||"[]"
+ );
+ const docs=JSON.parse(
+  localStorage.getItem("gf_documents")||"[]"
+ );
+
+ area.innerHTML=`
+  <div class="grid">
+   <div class="card">
+    <p>Total Applications</p>
+    <h2>${total}</h2>
+   </div>
+   <div class="card">
+    <p>Approved Demo Loans</p>
+    <h2>${approved}</h2>
+   </div>
+   <div class="card">
+    <p>Pending Reviews</p>
+    <h2>${pending}</h2>
+   </div>
+   <div class="card">
+    <p>Portfolio Value</p>
+    <h2>₹${portfolio.toLocaleString("en-IN")}</h2>
+   </div>
+   <div class="card">
+    <p>Officer Reviews</p>
+    <h2>${reviews.length}</h2>
+   </div>
+   <div class="card">
+    <p>Document Records</p>
+    <h2>${docs.length}</h2>
+   </div>
+  </div>
+ `;
+ }
+ document.getElementById("reports").insertAdjacentHTML("afterbegin",`
+ <div class="card" style="margin-bottom:18px">
+  <h2 style="color:#a78bfa">✧ GRAMFIN AI</h2>
+  <h3>Executive Command Centre</h3>
+  <p class="metric-label">Banking intelligence overview</p>
+  <div id="gfCommandStats"></div>
+
+  <h3 style="margin-top:20px">Quick Access</h3>
+  <button class="action" onclick="runBankingIntelligence()">
+   Credit Risk Intelligence
+  </button>
+  <button class="action" onclick="renderOfficerHistory()">
+   Officer Activity
+  </button>
+  <button class="action" onclick="renderDemoDocuments()">
+   Document Register
+  </button>
+ </div>
+`);
+renderCommandCentre();
 </script>
 </body>
 </html>
