@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090812">
+<title>GRAMFIN AI — Banking Intelligence</title>
+<style>
+:root{--bg:#090812;--panel:#121020;--panel2:#19162b;--line:#29243f;--text:#f4f0ff;--muted:#a49bbd;--purple:#9b78ff;--purple2:#7048e8;--good:#42d6a4;--warn:#f5bd62;--bad:#ff718b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#241644 0,transparent 35%),var(--bg);color:var(--text);font:14px Inter,system-ui,-apple-system,Segoe UI,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:flex;min-height:100vh}.sidebar{width:245px;background:#0d0b17;border-right:1px solid var(--line);padding:22px 14px;position:fixed;inset:0 auto 0 0;overflow:auto;z-index:5}.brand{display:flex;align-items:center;gap:11px;padding:4px 10px 26px}.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,#b59aff,#633be0);display:grid;place-items:center;font-weight:900;color:white;box-shadow:0 8px 28px #8056ff55}.brand b{font-size:15px;letter-spacing:1.4px}.brand small{display:block;color:var(--muted);font-size:10px;margin-top:3px;letter-spacing:1px}.navlabel{color:#716987;font-size:10px;font-weight:800;letter-spacing:1.5px;padding:13px 12px 8px}.nav button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:#b7afca;padding:12px;border-radius:11px;text-align:left;margin:3px 0}.nav button:hover,.nav button.active{background:linear-gradient(100deg,#7951df33,#7951df0a);color:#fff}.nav button.active{box-shadow:inset 3px 0 var(--purple)}.nav .ico{width:20px;text-align:center;font-size:16px}.sidefoot{border-top:1px solid var(--line);margin-top:25px;padding:17px 10px;color:var(--muted);font-size:11px;line-height:1.6}.main{margin-left:245px;width:calc(100% - 245px);padding:25px 30px 60px;max-width:1600px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:27px}.eyebrow{color:#ad91ff;font-size:10px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}.topbar h1{font-size:25px;margin:5px 0 0;letter-spacing:-.6px}.topright{display:flex;align-items:center;gap:12px}.statuspill{border:1px solid #4a3a70;background:#21183a;color:#cbb9ff;padding:8px 11px;border-radius:30px;font-size:11px}.avatar{width:36px;height:36px;border-radius:50%;background:#342653;display:grid;place-items:center;color:#d7c9ff;font-weight:800}.page{display:none}.page.active{display:block}.welcome{padding:25px;border:1px solid #40315f;border-radius:18px;background:linear-gradient(115deg,#211638,#151126 65%,#1b1530);margin-bottom:20px;position:relative;overflow:hidden}.welcome:after{content:"✦";position:absolute;right:8%;top:-35px;font-size:150px;color:#a88aff12}.welcome h2{font-size:23px;margin:8px 0}.welcome p{color:#bcb2d2;margin:0;max-width:650px;line-height:1.6}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.grid2{display:grid;grid-template-columns:1.35fr 1fr;gap:15px;margin-top:15px}.card{background:linear-gradient(145deg,#171426,#11101c);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}.metric{color:var(--muted);font-size:12px}.metricval{font-size:25px;font-weight:750;margin:9px 0 4px;letter-spacing:-.6px}.sub{font-size:11px;color:#8f86a8}.cardhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.card h3{font-size:14px;margin:0}.cardhead span{font-size:10px;color:var(--muted)}.barrow{display:grid;grid-template-columns:100px 1fr 35px;gap:10px;align-items:center;margin:14px 0;color:#c5bdd6;font-size:11px}.bar{height:7px;border-radius:9px;background:#29243b;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#7650dc,#bd9cff);border-radius:9px}.activity{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid #282339}.activity:last-child{border:0}.dot{width:8px;height:8px;border-radius:50%;background:var(--purple);margin-top:5px;flex:none}.activity b{font-size:12px}.activity small{display:block;color:var(--muted);margin-top:4px;font-size:10px}.sectiontitle{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0 17px}.sectiontitle h2{font-size:20px;margin:0}.sectiontitle p{color:var(--muted);font-size:12px;margin:5px 0 0}.btn{border:1px solid #6248a0;background:linear-gradient(135deg,#8059e7,#5b37bd);color:white;border-radius:10px;padding:10px 14px;font-weight:700;font-size:12px}.btn.secondary{background:#211c32;border-color:#39304f;color:#ded5f4}.btn.ghost{background:transparent;border-color:var(--line);color:#c8bedb}.btn.danger{background:#3b1d2b;border-color:#6a2b42;color:#ff9caf}.controls{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}.field{display:flex;flex-direction:column;gap:7px;margin:11px 0;min-width:0}.field label{font-size:11px;color:#bdb4d0}.field input,.field select,.field textarea,.controls input,.controls select{width:100%;background:#0d0b17;color:var(--text);border:1px solid #39324d;border-radius:9px;padding:11px;outline:none}.field input:focus,.field select:focus,.field textarea:focus,.controls input:focus{border-color:var(--purple)}.field textarea{min-height:90px;resize:vertical}.controls input{max-width:260px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;min-width:600px}th,td{text-align:left;padding:12px 13px;border-bottom:1px solid #29243b;font-size:11px}th{color:#9d93b5;background:#171426;font-size:10px;text-transform:uppercase;letter-spacing:.7px}td{color:#ded7eb}tr:last-child td{border:0}.tag{display:inline-block;padding:5px 8px;border-radius:20px;background:#28213b;color:#c9b6ff;font-size:10px}.tag.good{background:#12372f;color:#70e6bd}.tag.warn{background:#3b2d19;color:#ffd28a}.tag.bad{background:#3d1e2b;color:#ff9caf}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.notice{padding:12px;border:1px solid #5b4727;background:#302516;color:#f3d49c;border-radius:10px;font-size:11px;line-height:1.5;margin:12px 0}.result{padding:14px;background:#211a34;border:1px solid #49376f;border-radius:12px;margin-top:13px;line-height:1.7}.empty{padding:24px;text-align:center;color:var(--muted);font-size:12px}.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.quick button{background:#1c1830;border:1px solid #332b49;color:#e6dcff;padding:14px;border-radius:12px;text-align:left}.quick button b{display:block;margin-bottom:5px}.quick button small{color:var(--muted)}.mobilehead{display:none}.muted{color:var(--muted)}.footer{color:#756d89;font-size:10px;text-align:center;margin-top:25px}
+.global-search-wrap{position:relative;flex:1;max-width:300px;margin:0 18px}.global-search-wrap input{width:100%;background:#100e1b;color:var(--text);border:1px solid #39324d;border-radius:10px;padding:10px 12px;outline:none}.global-search-wrap input:focus{border-color:var(--purple)}.global-search-results{position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:40;max-height:330px;overflow:auto;background:#171426;border:1px solid #49376f;border-radius:12px;box-shadow:0 15px 40px #000a;padding:6px}.global-search-results button{display:block;width:100%;text-align:left;border:0;border-radius:8px;padding:10px;background:transparent;color:#eee}.global-search-results button:hover{background:#29213d}.global-search-results small{display:block;color:var(--muted);margin-top:3px}.global-search-empty{padding:12px;color:var(--muted);font-size:12px}@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.main{padding:22px 18px}}
+@media(max-width:680px){.global-search-wrap{max-width:none;flex:1;margin:0 0 12px;order:3;width:100%}.topbar{flex-wrap:wrap}.topright{margin-left:auto}.sidebar{width:100%;height:62px;inset:auto 0 0;padding:5px 7px;border-right:0;border-top:1px solid var(--line);display:flex;overflow-x:auto;background:#0d0b17}.brand,.navlabel,.sidefoot{display:none}.nav{display:flex;width:100%;gap:4px}.nav button{min-width:65px;flex-direction:column;justify-content:center;gap:3px;padding:5px 4px;margin:0;font-size:9px}.nav .ico{font-size:16px}.main{margin:0;width:100%;padding:17px 13px 85px}.topbar{margin-bottom:18px}.topbar h1{font-size:21px}.statuspill{display:none}.welcome{padding:19px}.welcome h2{font-size:19px}.grid{gap:9px}.card{padding:14px}.metricval{font-size:21px}.two,.three{grid-template-columns:1fr}.quick{grid-template-columns:1fr 1fr}.sectiontitle{align-items:flex-start}.sectiontitle .btn{padding:9px}.topright{gap:7px}}
+@media print{body{background:white;color:#111}.sidebar,.topbar,.no-print,.footer{display:none!important}.main{margin:0;width:100%;padding:0}.page{display:none!important}#reports.page{display:block!important}.card,.welcome{background:white;color:#111;border:1px solid #ccc;break-inside:avoid}table{min-width:0}th,td{color:#111;border-color:#ddd}.tag{color:#111;background:#eee}.muted,.metric,.sub{color:#444}}
+
+.app{visibility:hidden}.auth-screen{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 80% 0%,#241644 0,transparent 40%),#090812}.auth-card{width:min(100%,430px);padding:26px;border:1px solid #49376f;border-radius:20px;background:linear-gradient(145deg,#171426,#100e1b);box-shadow:0 25px 90px #0009}.auth-card h2{margin:0 0 8px;font-size:22px}.auth-card p{color:#bdb4d0;line-height:1.6;font-size:12px}.auth-card input{width:100%;background:#0d0b17;color:#fff;border:1px solid #39324d;border-radius:9px;padding:13px;margin:10px 0}.auth-card button{width:100%;margin-top:8px}.auth-status{min-height:20px;color:#cbb9ff;font-size:12px;margin-top:12px}.cloud-account{font-size:10px;color:#bdb4d0;max-width:170px;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="auth-screen" id="authScreen">
+ <div class="auth-card">
+  <div class="brand" style="padding:0 0 18px"><div class="logo">G</div><div><b>GRAMFIN AI</b><small>BANKING INTELLIGENCE</small></div></div>
+  <h2>Sign in to your workspace</h2>
+  <p>Enter your email to receive a secure sign-in link. Your fictional workspace records will be stored in your Supabase cloud database.</p>
+  <label for="authEmail" class="muted">Email address</label>
+  <input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
+  <button class="btn" id="sendMagicLink">Send sign-in link</button>
+  <div class="auth-status" id="authStatus" role="status">Use an email address you can open on this device.</div>
+  <p style="font-size:10px;margin-top:14px">Learning prototype only. Use fictional records; do not enter real customer, banking or identity information.</p>
+ </div>
+</div>
+<div class="app" id="mainApp">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">G</div><div><b>GRAMFIN AI</b><small>BANKING INTELLIGENCE</small></div></div>
+ <div class="navlabel">WORKSPACE</div>
+ <nav class="nav" id="navigation">
+  <button class="active" data-page="dashboard"><span class="ico">◈</span>Overview</button>
+  <button data-page="customers"><span class="ico">♙</span>Customers</button>
+  <button data-page="loans"><span class="ico">▤</span>Loans</button>
+  <button data-page="intelligence"><span class="ico">✧</span>Intelligence</button>
+  <button data-page="fraudlab"><span class="ico">⌁</span>Fraud Lab</button>
+  <button data-page="calculator"><span class="ico">⌗</span>Calculators</button>
+  <button data-page="officer"><span class="ico">▣</span>Officer</button>
+  <button data-page="documents"><span class="ico">▧</span>Documents</button>
+  <button data-page="analytics"><span class="ico">◫</span>Analytics</button>
+  <button data-page="reports"><span class="ico">▥</span>Reports</button>
+  <button data-page="assistant"><span class="ico">✦</span>AI Assistant</button>
+  <button data-page="insights"><span class="ico">✦</span>AI Insights</button>
+  <button data-page="activity"><span class="ico">◷</span>Activity</button>
+  <button data-page="notifications"><span class="ico">♧</span>Alerts</button>
+  <button data-page="audit"><span class="ico">▤</span>Audit & Compliance</button>
+  <button data-page="settings"><span class="ico">⚙</span>Settings</button>
+ </nav>
+ <div class="sidefoot">CLOUD WORKSPACE<br>Signed-in workspace · Fictional records only</div>
+</aside>
+<main class="main">
+<header class="topbar">
+ <div><div class="eyebrow">GRAMFIN / <span id="crumb">OVERVIEW</span></div><h1 id="pageTitle">Executive Overview</h1></div>
+ <div class="global-search-wrap"><input id="globalSearch" type="search" autocomplete="off" placeholder="Search workspace…" aria-label="Search workspace records"><div id="globalSearchResults" class="global-search-results" role="listbox" style="display:none"></div></div><div class="topright"><span class="statuspill">● CLOUD WORKSPACE</span><span class="statuspill" id="syncStatus" role="status">Connecting…</span><span class="cloud-account" id="cloudAccount"></span><button class="btn secondary" id="signOutBtn" style="padding:8px 10px">Sign out</button><div style="position:relative"><button class="avatar" id="profileButton" aria-label="Open profile menu" aria-expanded="false">GF</button><div id="profileMenu" class="card" style="display:none;position:absolute;right:0;top:44px;width:220px;z-index:30;padding:8px;box-shadow:0 12px 35px #0009"><button class="btn ghost" style="width:100%;margin:3px 0" data-profile="settings">Account & Workspace Settings</button><button class="btn ghost" style="width:100%;margin:3px 0" data-profile="security">Security Information</button><button class="btn ghost" style="width:100%;margin:3px 0" data-profile="assistant">Help & Assistant</button></div></div></div>
+</header>
+
+<section class="page active" id="dashboard">
+ <div class="welcome"><div class="eyebrow">INTELLIGENCE AT A GLANCE</div><h2>Welcome to your command centre.</h2><p>One unified workspace for exploring fictional loan records, reviewing demo workflows and understanding portfolio indicators.</p></div>
+ <div class="grid">
+  <div class="card"><div class="metric">Total Applications</div><div class="metricval" id="mLoans">0</div><div class="sub">Local demo records</div></div>
+  <div class="card"><div class="metric">Demo Customers</div><div class="metricval" id="mCustomers">0</div><div class="sub">Fictional profiles</div></div>
+  <div class="card"><div class="metric">Pending Reviews</div><div class="metricval" id="mPending">0</div><div class="sub">Status contains review</div></div>
+  <div class="card"><div class="metric">Portfolio Amount</div><div class="metricval" id="mPortfolio">₹0</div><div class="sub">Sum of demo applications</div></div>
+ </div>
+ <div class="grid2">
+  <div class="card"><div class="cardhead"><h3>Application distribution</h3><span>CLOUD DATA</span></div><div id="dashBars"></div></div>
+  <div class="card"><div class="cardhead"><h3>Recent activity</h3><span>SIGNED-IN WORKSPACE</span></div><div id="dashActivity"></div></div>
+ </div>
+ <div class="card" style="margin-top:15px"><div class="cardhead"><h3>Quick launch</h3><span>WORKSPACE SHORTCUTS</span></div><div class="quick">
+  <button data-go="loans"><b>▤ Loan register</b><small>Browse and update demo loans</small></button>
+  <button data-go="intelligence"><b>✧ Risk intelligence</b><small>Explore illustrative risk indicators</small></button>
+  <button data-go="calculator"><b>⌗ EMI calculator</b><small>Estimate a sample repayment</small></button>
+  <button data-go="officer"><b>▣ Officer workspace</b><small>Record fictional review notes</small></button>
+  <button data-go="documents"><b>▧ Document register</b><small>Track demo document labels</small></button>
+  <button data-go="reports"><b>▥ Report centre</b><small>Print a local summary</small></button>
+ </div></div>
+</section>
+
+<section class="page" id="customers">
+ <div class="sectiontitle"><div><h2>Customer directory</h2><p>Fictional customer records stored in your signed-in cloud workspace.</p></div><button class="btn" id="addCustomerBtn">＋ Add customer</button></div>
+ <div class="controls"><input id="customerSearch" placeholder="Search name or reference..."></div>
+ <div class="tablewrap"><table><thead><tr><th>Customer</th><th>Reference</th><th>Linked applications</th><th>Action</th></tr></thead><tbody id="customerRows"></tbody></table></div>
+ <div class="notice">Use invented names and references only. Do not enter real customer identity or financial information.</div>
+</section>
+
+<section class="page" id="loans">
+ <div class="sectiontitle"><div><h2>Loan register</h2><p>Manage fictional loan applications and demo statuses.</p></div><button class="btn" id="addLoanBtn">＋ Add application</button></div>
+ <div class="controls"><input id="loanSearch" placeholder="Search loan or customer..."><select id="loanFilter"><option value="">All statuses</option><option>Under Review</option><option>Approved</option><option>Rejected</option><option>Pending</option></select></div>
+ <div class="tablewrap"><table><thead><tr><th>Reference</th><th>Customer</th><th>Amount</th><th>Status</th><th>Update status</th></tr></thead><tbody id="loanRows"></tbody></table></div>
+</section>
+
+<section class="page" id="intelligence">
+ <div class="sectiontitle"><div><h2>Credit risk intelligence</h2><p>Transparent, illustrative indicators—not credit scoring or underwriting.</p></div><button class="btn" id="runRisk">Run demo assessment</button></div>
+ <div class="notice">This demonstration uses only application amount and current demo status. It does not assess a real person's creditworthiness, detect fraud, or support lending decisions.</div>
+ <div class="grid" id="riskSummary"></div>
+ <div class="tablewrap" style="margin-top:15px"><table><thead><tr><th>Reference</th><th>Customer</th><th>Demo indicator</th><th>Label</th><th>Current status</th></tr></thead><tbody id="riskRows"></tbody></table></div>
+</section>
+
+<section class="page" id="calculator">
+ <div class="sectiontitle"><div><h2>Financial calculators</h2><p>General mathematical estimates for learning and demonstration.</p></div></div>
+ <div class="two">
+  <div class="card"><h3>EMI calculator</h3><div class="field"><label>Principal amount (₹)</label><input id="emiPrincipal" type="number" min="1" value="500000"></div><div class="field"><label>Annual interest rate (%)</label><input id="emiRate" type="number" min="0" step=".1" value="9"></div><div class="field"><label>Tenure (years)</label><input id="emiYears" type="number" min="1" value="5"></div><button class="btn" id="calcEmi">Calculate EMI</button><div class="result" id="emiResult">Enter values and calculate an estimate.</div></div>
+  <div class="card"><h3>Monthly cash-flow illustration</h3><div class="field"><label>Monthly income (₹)</label><input id="cashIncome" type="number" value="50000"></div><div class="field"><label>Monthly expenses (₹)</label><input id="cashExpenses" type="number" value="15000"></div><div class="field"><label>Existing monthly commitments (₹)</label><input id="cashCommit" type="number" value="5000"></div><button class="btn" id="calcCash">Calculate cash flow</button><div class="result" id="cashResult">Enter values and calculate an estimate.</div></div>
+ </div>
+</section>
+
+<section class="page" id="fraudlab">
+ <div class="sectiontitle"><div><h2>Fraud alert simulator</h2><p>Explore transparent sample rules using fictional transaction events.</p></div><button class="btn" id="runFraudScan">Run sample scan</button></div>
+ <div class="notice">SIMULATION ONLY. No accounts are monitored, no real transactions are checked, and alerts are not proof of fraud. This is a teaching demonstration using invented data.</div>
+ <div class="grid" id="fraudMetrics"><div class="card"><div class="metric">Sample events</div><div class="metricval">4</div><div class="sub">Fictional dataset</div></div><div class="card"><div class="metric">Alerts</div><div class="metricval">—</div><div class="sub">Run the sample scan</div></div><div class="card"><div class="metric">Rules</div><div class="metricval">2</div><div class="sub">Transparent examples</div></div><div class="card"><div class="metric">Connection</div><div class="metricval" style="font-size:17px">Offline</div><div class="sub">No live banking link</div></div></div>
+ <div class="two" style="margin-top:15px"><div class="card"><div class="cardhead"><h3>Fictional event feed</h3><span>TRAINING DATA</span></div><div id="fraudEvents"><div class="activity"><div class="dot"></div><div><b>TX-101 · Routine purchase</b><small>₹1,250 · Ordinary sample event</small></div></div><div class="activity"><div class="dot"></div><div><b>TX-102 · Large sample transfer</b><small>₹85,000 · Amount threshold example</small></div></div><div class="activity"><div class="dot"></div><div><b>TX-103 · Repeated pattern</b><small>₹2,400 · Pre-labelled teaching example</small></div></div><div class="activity"><div class="dot"></div><div><b>TX-104 · Subscription</b><small>₹499 · Ordinary sample event</small></div></div></div></div><div class="card"><div class="cardhead"><h3>Scan explanation</h3><span>RULE TRANSPARENCY</span></div><div id="fraudOutput" class="muted">Select “Run sample scan” to see which fictional events match the demonstration rules.</div></div></div>
+</section>
+
+<section class="page" id="officer">
+ <div class="sectiontitle"><div><h2>Officer review workspace</h2><p>Record a fictional review activity for demonstration.</p></div></div>
+ <div class="grid" id="officerMetrics" style="margin-bottom:15px"></div>
+ <div class="two" style="margin-bottom:15px"><div class="card"><div class="cardhead"><h3>Workload by application status</h3><span>DEMO RECORDS</span></div><div id="officerWorkload"></div></div><div class="card"><div class="cardhead"><h3>Review completion</h3><span>BASED ON SAVED NOTES</span></div><div id="officerCompletion" class="muted"></div></div></div>
+ <div class="two">
+  <div class="card"><h3>New review note</h3><div class="field"><label>Loan reference</label><input id="reviewRef" placeholder="GF-1001"></div><div class="field"><label>Review note</label><textarea id="reviewNote" placeholder="Write a fictional note..."></textarea></div><div class="field"><label>Demo review stage</label><select id="reviewStage"><option>Pending Review</option><option>More Information Needed</option><option>Demo Review Complete</option></select></div><button class="btn" id="saveReview">Save review note</button><div id="reviewMessage" class="muted" style="margin-top:10px"></div></div>
+  <div class="card"><div class="cardhead"><h3>Review activity</h3><span id="reviewCount">0 ENTRIES</span></div><div id="reviewHistory"></div></div>
+ </div>
+</section>
+
+<section class="page" id="documents">
+ <div class="sectiontitle"><div><h2>Document register</h2><p>Track fictional document labels and checklist states only.</p></div></div>
+ <div class="notice">This is not a file upload or verification system. Never enter real identity numbers, account details, bank statements or private documents.</div>
+ <div class="two">
+  <div class="card"><h3>Add document checklist item</h3><div class="field"><label>Loan reference</label><input id="docRef" placeholder="GF-1001"></div><div class="field"><label>Document label</label><input id="docName" placeholder="Sample income proof"></div><div class="field"><label>Category</label><select id="docType"><option>Identity checklist item</option><option>Address checklist item</option><option>Income checklist item</option><option>Bank record checklist item</option><option>Other</option></select></div><button class="btn" id="addDoc">Add checklist item</button><div id="docMessage" class="muted" style="margin-top:10px"></div></div>
+  <div class="card"><div class="cardhead"><h3>Checklist summary</h3><span id="docCount">0 ITEMS</span></div><div id="docList"></div></div>
+ </div>
+</section>
+
+<section class="page" id="analytics">
+ <div class="sectiontitle"><div><h2>Portfolio analytics</h2><p>Descriptive summaries of fictional records in your cloud workspace.</p></div><button class="btn secondary" id="refreshAnalytics">Refresh</button></div>
+ <div class="grid" id="analyticsMetrics"></div>
+ <div class="grid2"><div class="card"><div class="cardhead"><h3>Status mix</h3><span>DEMO APPLICATIONS</span></div><div id="analyticsBars"></div></div><div class="card"><div class="cardhead"><h3>Portfolio notes</h3></div><div id="analyticsNotes" class="muted"></div></div></div>
+ <div class="two" style="margin-top:15px"><div class="card"><div class="cardhead"><h3>Amount by status</h3><span>FICTIONAL ₹ TOTALS</span></div><div id="analyticsAmount"></div></div><div class="card"><div class="cardhead"><h3>Customer activity</h3><span>APPLICATION COUNT</span></div><div id="analyticsCustomers"></div></div></div>
+</section>
+
+<section class="page" id="reports">
+ <div class="sectiontitle"><div><h2>Report centre</h2><p>Generate a printable summary from fictional cloud workspace records.</p></div><button class="btn" id="printReport">Print / Save PDF</button></div>
+ <div class="card no-print"><div class="field"><label>Report type</label><select id="reportType"><option value="portfolio">Portfolio summary</option><option value="customers">Customer directory</option><option value="reviews">Officer review activity</option><option value="documents">Document checklist</option></select></div><button class="btn" id="generateReport">Generate report preview</button></div>
+ <div id="reportPreview" class="card" style="margin-top:15px"><div class="empty">Choose a report type and generate a preview.</div></div>
+</section>
+
+<section class="page" id="assistant">
+ <div class="sectiontitle"><div><h2>GRAMFIN AI assistant</h2><p>Guided help for navigating this demonstration.</p></div><span class="tag">RULE-BASED DEMO</span></div>
+ <div class="card"><div id="chatMessages" style="min-height:210px;max-height:380px;overflow:auto"><div class="activity"><div class="dot"></div><div><b>GRAMFIN Assistant</b><small>Hello. I can explain the demo tools and help you navigate the workspace. I am not connected to a real AI service.</small></div></div></div><div class="controls" style="margin-top:15px"><input id="chatInput" style="flex:1;max-width:none" placeholder="Ask about a feature..."><button class="btn" id="sendChat">Send</button></div><div class="muted" style="font-size:10px">Do not enter passwords, account numbers, customer details or confidential information.</div></div>
+</section>
+
+<section class="page" id="settings">
+ <div class="sectiontitle"><div><h2>Workspace settings</h2><p>Local demonstration preferences and data controls.</p></div></div>
+ <div class="two">
+  <div class="card"><h3>Workspace information</h3><p class="muted">GRAMFIN AI · Banking Intelligence Workspace</p><p class="muted">Version: Premium Workspace 3.0</p><p class="muted">Storage: Supabase cloud database (signed-in account)</p><p class="muted">Connectivity: Supabase cloud backend</p><div class="field"><label>Demo workspace role</label><select id="demoRole"><option>Administrator</option><option>Loan Officer</option><option>Reviewer</option></select></div><p class="muted" id="roleMessage">Role selection changes the demo workspace label only; it does not create real permissions.</p></div>
+  <div class="card"><h3>Demo data controls</h3><p class="muted">Export a JSON backup of fictional cloud workspace records or reset them.</p><div class="controls"><button class="btn secondary" id="exportData">Export JSON backup</button><button class="btn secondary" id="importDataButton">Restore JSON backup</button><input id="importDataFile" type="file" accept="application/json,.json" hidden><button class="btn secondary" id="exportCustomersCsv">Customers CSV</button><button class="btn secondary" id="exportLoansCsv">Loans CSV</button><button class="btn danger" id="resetData">Reset workspace data</button></div><div id="settingsMessage" class="muted"></div></div>
+ </div>
+ <div class="notice">This website is an educational prototype, not a bank, financial institution, credit bureau or production lending platform. It uses Supabase email sign-in and cloud storage for fictional workspace records only. It does not provide banking, payments, real credit decisions, real fraud detection, document verification or live AI.</div>
+</section>
+
+<section class="page" id="insights">
+ <div class="sectiontitle"><div><h2>AI Financial Insights</h2><p>Transparent summaries calculated from fictional workspace records.</p></div><button class="btn" id="refreshInsights">Refresh insights</button></div>
+ <div class="notice">Educational summaries only. These are not predictions, credit scores, fraud findings or lending recommendations.</div>
+ <div class="grid" id="insightMetrics"></div><div class="card" style="margin-top:15px"><h3>Workspace observations</h3><div id="insightNotes" class="muted" style="line-height:1.8;margin-top:12px"></div></div>
+</section>
+<section class="page" id="activity">
+ <div class="sectiontitle"><div><h2>Activity Timeline</h2><p>Recent actions recorded in your cloud workspace.</p></div><button class="btn secondary" id="refreshActivity">Refresh timeline</button></div>
+ <div class="card"><div id="activityTimeline"></div></div>
+</section>
+<section class="page" id="notifications">
+ <div class="sectiontitle"><div><h2>Notification Centre</h2><p>Helpful reminders based on fictional workspace items.</p></div><button class="btn secondary" id="refreshNotifications">Refresh alerts</button></div>
+ <div class="notice">These are local reminders, not messages from a bank or external service.</div><div class="card"><div id="notificationList"></div></div>
+</section>
+<section class="page" id="audit">
+ <div class="sectiontitle"><div><h2>Audit & Compliance Centre</h2><p>Review local activity and basic demonstration safeguards.</p></div><button class="btn" id="exportAudit">Export audit CSV</button></div>
+ <div class="grid" id="auditMetrics"></div><div class="card" style="margin-top:15px"><h3>Control checklist</h3><div id="auditChecks" style="line-height:2;margin-top:10px"></div></div>
+ <div class="card" style="margin-top:15px"><h3>Recorded activity</h3><div id="auditTimeline"></div></div>
+</section>
+<div class="footer">GRAMFIN AI · CLOUD-SYNCED LEARNING WORKSPACE · FICTIONAL DATA ONLY</div>
+</main>
+</div>
+
+<div id="modal" style="display:none;position:fixed;inset:0;background:#000b;z-index:20;align-items:center;justify-content:center;padding:16px"><div class="card" style="width:min(440px,100%);background:#171426"><div class="cardhead"><h3 id="modalTitle">Add record</h3><button class="btn ghost" id="closeModal">Close</button></div><div id="modalBody"></div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const SUPABASE_URL="https://jejjomlpxhyetaocudox.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iRcStAmXeXfDJ5kpIoumIA_BQFkEitq";
+const supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{
+  auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:"pkce"}
+});
+let currentUser=null,cloudReady=false,cloudSaveTimer=null,loadedUserId=null;
+function workspacePayload(){return {customers,loans,reviews,docs,activity}}
+function setSyncStatus(message,isError=false){const el=$("syncStatus");if(el){el.textContent=message;el.style.borderColor=isError?"#8b3a52":"";el.style.color=isError?"#ff9caf":""}}
+async function persistCloudWorkspace(){if(!currentUser||!cloudReady)return false;setSyncStatus("Saving…");const {error}=await supabase.from("workspace_data").upsert({user_id:currentUser.id,data:workspacePayload(),updated_at:new Date().toISOString()});if(error){console.error("Cloud save failed:",error);setSyncStatus("Save failed",true);return false;}setSyncStatus("Cloud synced");return true}
+function scheduleCloudSave(){if(!currentUser||!cloudReady)return;setSyncStatus("Changes pending");clearTimeout(cloudSaveTimer);cloudSaveTimer=setTimeout(()=>{persistCloudWorkspace()},500)}
+async function loadCloudWorkspace(user){cloudReady=false;currentUser=user;$("cloudAccount").textContent=user.email||"Signed in";const {data,error}=await supabase.from("workspace_data").select("data").eq("user_id",user.id).maybeSingle();if(error){$("authStatus").textContent="Could not load cloud workspace: "+error.message;return false;}if(data&&data.data){const d=data.data;customers=Array.isArray(d.customers)?d.customers:[];loans=Array.isArray(d.loans)?d.loans:[];reviews=Array.isArray(d.reviews)?d.reviews:[];docs=Array.isArray(d.docs)?d.docs:[];activity=Array.isArray(d.activity)?d.activity:[];}else{const {error:saveError}=await supabase.from("workspace_data").upsert({user_id:user.id,data:workspacePayload(),updated_at:new Date().toISOString()});if(saveError){$("authStatus").textContent="Could not create cloud workspace: "+saveError.message;return false;}}cloudReady=true;setSyncStatus("Cloud synced");$("authScreen").style.display="none";document.querySelector(".app").style.visibility="visible";renderAll();renderInsights();renderActivity();renderNotifications();renderAudit();return true;}
+$("sendMagicLink").addEventListener("click",async(event)=>{
+  event.preventDefault();
+  const button=$("sendMagicLink"),email=$("authEmail").value.trim();
+  if(!email){$("authStatus").textContent="Enter your email address first.";return;}
+  button.disabled=true;$("authStatus").textContent="Sending secure sign-in link…";
+  try{
+    const {error}=await supabase.auth.signInWithOtp({
+      email,
+      options:{emailRedirectTo:"https://harishroyce.github.io/ai-banking-platform/",shouldCreateUser:true}
+    });
+    $("authStatus").textContent=error?"Sign-in error: "+error.message:"Sign-in link sent. Open the newest email on this device. If the link has expired, request a fresh one after the cooldown.";
+  }catch(err){$("authStatus").textContent="Could not send sign-in link: "+(err?.message||"Network error");}
+  finally{button.disabled=false;}
+});
+$("signOutBtn").onclick=async()=>{cloudReady=false;clearTimeout(cloudSaveTimer);await supabase.auth.signOut();currentUser=null;setSyncStatus("Signed out");$("cloudAccount").textContent="";$("authScreen").style.display="grid";document.querySelector(".app").style.visibility="hidden";$("authStatus").textContent="You have signed out.";};
+supabase.auth.onAuthStateChange((event,session)=>{
+  if((event==="SIGNED_IN"||event==="INITIAL_SESSION"||event==="TOKEN_REFRESHED")&&session?.user){
+    if(loadedUserId!==session.user.id){loadedUserId=session.user.id;setTimeout(()=>loadCloudWorkspace(session.user),0);}
+  }else if(event==="SIGNED_OUT"){
+    loadedUserId=null;cloudReady=false;currentUser=null;
+    $("authScreen").style.display="grid";document.querySelector(".app").style.visibility="hidden";
+  }
+});
+(async()=>{
+  const params=new URLSearchParams(window.location.search);
+  const authError=params.get("error_description")||params.get("error");
+  if(authError){$("authStatus").textContent="Email verification failed: "+authError.replace(/\+/g," ");}
+  const {data,error}=await supabase.auth.getSession();
+  if(error){$("authStatus").textContent="Sign-in check failed: "+error.message;return;}
+  if(data.session?.user&&loadedUserId!==data.session.user.id){loadedUserId=data.session.user.id;await loadCloudWorkspace(data.session.user);}
+})();
+const read=(key,fallback=[])=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
+const write=(key,value)=>{};
+const money=n=>"₹"+(Number(n)||0).toLocaleString("en-IN",{maximumFractionDigits:0});
+const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let customers=read("gramfin_customers",[
+ {name:"Aarav Demo",ref:"CUS-1001"},
+ {name:"Mira Sample",ref:"CUS-1002"},
+ {name:"Dev Test",ref:"CUS-1003"}
+]);
+let loans=read("gramfin_loans",[
+ {ref:"GF-1001",customer:"Aarav Demo",amount:500000,status:"Under Review"},
+ {ref:"GF-1002",customer:"Mira Sample",amount:300000,status:"Approved"},
+ {ref:"GF-1003",customer:"Dev Test",amount:150000,status:"Pending"}
+]);
+let reviews=read("gramfin_reviews",[]),docs=read("gramfin_docs",[]),activity=read("gramfin_activity",[]);
+function logActivity(message){activity.unshift({message,date:new Date().toLocaleString("en-IN")});activity=activity.slice(0,30);scheduleCloudSave()}
+function saveAll(){scheduleCloudSave()}
+function go(page){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===page));document.querySelectorAll("#navigation button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));const names={dashboard:"Executive Overview",customers:"Customer Directory",loans:"Loan Register",intelligence:"Credit Risk Intelligence",fraudlab:"Fraud Alert Simulator",calculator:"Financial Calculators",officer:"Officer Workspace",documents:"Document Register",analytics:"Portfolio Analytics",reports:"Report Centre",assistant:"AI Assistant",insights:"AI Financial Insights",activity:"Activity Timeline",notifications:"Notification Centre",audit:"Audit & Compliance",settings:"Workspace Settings"};$("pageTitle").textContent=names[page]||"GRAMFIN AI";$("crumb").textContent=page.toUpperCase();if(page==="analytics")renderAnalytics();if(page==="officer")renderOfficer();if(page==="reports")generateReport();if(page==="insights")renderInsights();if(page==="activity")renderActivity();if(page==="notifications")renderNotifications();if(page==="audit")renderAudit();window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll("#navigation button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
+function statusTag(status){let s=String(status).toLowerCase(),cls=s==="approved"||s.includes("complete")?"good":s==="rejected"?"bad":"warn";return `<span class="tag ${cls}">${esc(status)}</span>`}
+function renderDashboard(){const total=loans.reduce((s,l)=>s+(Number(l.amount)||0),0);$("mLoans").textContent=loans.length;$("mCustomers").textContent=customers.length;$("mPending").textContent=loans.filter(l=>String(l.status).toLowerCase().includes("review")||String(l.status).toLowerCase()==="pending").length;$("mPortfolio").textContent=money(total);const statuses=["Approved","Under Review","Pending","Rejected"];const max=Math.max(1,loans.length);$("dashBars").innerHTML=statuses.map(s=>{let n=loans.filter(l=>l.status===s).length;return `<div class="barrow"><span>${s}</span><div class="bar"><i style="width:${n/max*100}%"></i></div><b>${n}</b></div>`}).join("");$("dashActivity").innerHTML=activity.slice(0,5).map(a=>`<div class="activity"><div class="dot"></div><div><b>${esc(a.message)}</b><small>${esc(a.date)}</small></div></div>`).join("")||'<div class="empty">No recent activity yet.</div>'}
+function renderCustomers(){let q=($("customerSearch").value||"").toLowerCase();let list=customers.filter(c=>(c.name+" "+c.ref).toLowerCase().includes(q));$("customerRows").innerHTML=list.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.ref)}</td><td>${loans.filter(l=>l.customer===c.name).length}</td><td><button class="btn secondary" data-customer="${esc(c.ref)}">View</button></td></tr>`).join("")||'<tr><td colspan="4" class="empty">No matching customers.</td></tr>';document.querySelectorAll("[data-customer]").forEach(b=>b.onclick=()=>{let c=customers.find(x=>x.ref===b.dataset.customer);alert(`${c.name} · ${c.ref}\\nLinked demo applications: ${loans.filter(l=>l.customer===c.name).length}`)})}
+function renderLoans(){let q=($("loanSearch").value||"").toLowerCase(),f=$("loanFilter").value;let list=loans.filter(l=>(l.ref+" "+l.customer).toLowerCase().includes(q)&&(!f||l.status===f));$("loanRows").innerHTML=list.map(l=>`<tr><td>${esc(l.ref)}</td><td>${esc(l.customer)}</td><td>${money(l.amount)}</td><td>${statusTag(l.status)}</td><td><select data-status="${esc(l.ref)}" style="background:#0d0b17;color:white;border:1px solid #39324d;border-radius:7px;padding:7px"><option ${l.status==="Pending"?"selected":""}>Pending</option><option ${l.status==="Under Review"?"selected":""}>Under Review</option><option ${l.status==="Approved"?"selected":""}>Approved</option><option ${l.status==="Rejected"?"selected":""}>Rejected</option></select></td></tr>`).join("")||'<tr><td colspan="5" class="empty">No matching applications.</td></tr>';document.querySelectorAll("[data-status]").forEach(s=>s.onchange=()=>{let l=loans.find(x=>x.ref===s.dataset.status);if(l){l.status=s.value;saveAll();logActivity(`Status changed for ${l.ref} to ${l.status}`);renderAll()}})}
+function riskFor(l){let amt=Number(l.amount)||0;let label=amt>500000?"Higher amount band":amt>200000?"Mid amount band":"Lower amount band";return {label,score:amt>500000?"Review amount":amt>200000?"Standard review":"Basic review"}}
+function renderRisk(){let total=loans.length,high=loans.filter(l=>Number(l.amount)>500000).length;$("riskSummary").innerHTML=`<div class="card"><div class="metric">Applications listed</div><div class="metricval">${total}</div></div><div class="card"><div class="metric">Higher amount band</div><div class="metricval">${high}</div></div><div class="card"><div class="metric">Assessment method</div><div class="metricval" style="font-size:17px">Rule summary</div></div><div class="card"><div class="metric">Real credit score</div><div class="metricval" style="font-size:17px">Not available</div></div>`;$("riskRows").innerHTML=loans.map(l=>{let r=riskFor(l);return `<tr><td>${esc(l.ref)}</td><td>${esc(l.customer)}</td><td>${esc(r.score)}</td><td>${esc(r.label)}</td><td>${statusTag(l.status)}</td></tr>`}).join("")||'<tr><td colspan="5" class="empty">No demo applications.</td></tr>'}
+function renderReviews(){$("reviewCount").textContent=reviews.length+" ENTRIES";$("reviewHistory").innerHTML=reviews.slice().reverse().map(r=>`<div class="activity"><div class="dot"></div><div><b>${esc(r.ref)} · ${esc(r.stage)}</b><small>${esc(r.note)}</small><small>${esc(r.date)}</small></div></div>`).join("")||'<div class="empty">No review notes recorded.</div>'}
+function renderDocs(){$("docCount").textContent=docs.length+" ITEMS";$("docList").innerHTML=docs.map((d,i)=>`<div class="activity"><div class="dot"></div><div style="flex:1"><b>${esc(d.name)}</b><small>${esc(d.ref)} · ${esc(d.type)}</small><div style="margin-top:7px"><select data-doc="${i}" style="background:#0d0b17;color:white;border:1px solid #39324d;border-radius:7px;padding:7px"><option ${d.status==="Pending"?"selected":""}>Pending</option><option ${d.status==="Demo Checklist Complete"?"selected":""}>Demo Checklist Complete</option><option ${d.status==="Not Supplied"?"selected":""}>Not Supplied</option></select></div></div></div>`).join("")||'<div class="empty">No checklist items.</div>';document.querySelectorAll("[data-doc]").forEach(s=>s.onchange=()=>{docs[Number(s.dataset.doc)].status=s.value;saveAll();renderDocs()})}
+function renderAnalytics(){
+ let total=loans.reduce((s,l)=>s+(Number(l.amount)||0),0),approved=loans.filter(l=>l.status==="Approved").length,pending=loans.filter(l=>l.status==="Pending"||l.status==="Under Review").length;
+ $("analyticsMetrics").innerHTML=`<div class="card"><div class="metric">Applications</div><div class="metricval">${loans.length}</div></div><div class="card"><div class="metric">Approved demo records</div><div class="metricval">${approved}</div></div><div class="card"><div class="metric">Pending / review</div><div class="metricval">${pending}</div></div><div class="card"><div class="metric">Total listed amount</div><div class="metricval">${money(total)}</div></div>`;
+ let states=["Approved","Under Review","Pending","Rejected"],max=Math.max(1,loans.length);
+ $("analyticsBars").innerHTML=states.map(st=>{let n=loans.filter(l=>l.status===st).length;return `<div class="barrow"><span>${st}</span><div class="bar"><i style="width:${n/max*100}%"></i></div><b>${n}</b></div>`}).join("");
+ $("analyticsNotes").innerHTML=`<p>Customer records: <b>${customers.length}</b></p><p>Officer notes: <b>${reviews.length}</b></p><p>Document checklist items: <b>${docs.length}</b></p><p>Amounts are totals of fictional applications, not a real loan book.</p>`;
+ let maxAmt=Math.max(1,...states.map(st=>loans.filter(l=>l.status===st).reduce((a,l)=>a+(Number(l.amount)||0),0)));
+ $("analyticsAmount").innerHTML=states.map(st=>{let amt=loans.filter(l=>l.status===st).reduce((a,l)=>a+(Number(l.amount)||0),0);return `<div class="barrow"><span>${st}</span><div class="bar"><i style="width:${amt/maxAmt*100}%"></i></div><b>${money(amt)}</b></div>`}).join("");
+ let ranked=customers.map(c=>({name:c.name,count:loans.filter(l=>l.customer===c.name).length})).sort((a,b)=>b.count-a.count).slice(0,5),maxCount=Math.max(1,...ranked.map(x=>x.count));
+ $("analyticsCustomers").innerHTML=ranked.map(c=>`<div class="barrow"><span>${esc(c.name)}</span><div class="bar"><i style="width:${c.count/maxCount*100}%"></i></div><b>${c.count}</b></div>`).join("")||'<div class="empty">No customer records yet.</div>';
+}
+function renderOfficer(){
+ let complete=reviews.filter(r=>String(r.stage).toLowerCase().includes("complete")).length,open=Math.max(0,loans.length-complete),pending=loans.filter(l=>l.status==="Pending"||l.status==="Under Review").length,rate=reviews.length?Math.round(complete/reviews.length*100):0;
+ $("officerMetrics").innerHTML=`<div class="card"><div class="metric">Applications in workspace</div><div class="metricval">${loans.length}</div><div class="sub">Fictional records</div></div><div class="card"><div class="metric">Pending / review</div><div class="metricval">${pending}</div><div class="sub">Current sample statuses</div></div><div class="card"><div class="metric">Review notes saved</div><div class="metricval">${reviews.length}</div><div class="sub">Local demo activity</div></div><div class="card"><div class="metric">Marked complete</div><div class="metricval">${complete}</div><div class="sub">${rate}% of review notes</div></div>`;
+ let states=["Pending","Under Review","Approved","Rejected"],max=Math.max(1,loans.length);
+ $("officerWorkload").innerHTML=states.map(st=>{let n=loans.filter(l=>l.status===st).length;return `<div class="barrow"><span>${st}</span><div class="bar"><i style="width:${n/max*100}%"></i></div><b>${n}</b></div>`}).join("");
+ $("officerCompletion").innerHTML=`<p><b>${complete}</b> review notes marked complete out of <b>${reviews.length}</b> saved notes.</p><div class="bar"><i style="width:${rate}%"></i></div><p style="margin-top:12px">${reviews.length?rate+"% completion among saved notes":"No review notes yet. Add a fictional note below to populate this dashboard."}</p><p class="muted">This is a workload summary, not a staff ranking or assessment of real employees.</p>`;
+}
+
+function generateReport(){let type=$("reportType").value,body="",title="";if(type==="portfolio"){title="Portfolio Summary";body=`<p>Applications: ${loans.length}</p><p>Customers: ${customers.length}</p><p>Total listed amount: ${money(loans.reduce((s,l)=>s+(Number(l.amount)||0),0))}</p><table><thead><tr><th>Reference</th><th>Customer</th><th>Amount</th><th>Status</th></tr></thead><tbody>${loans.map(l=>`<tr><td>${esc(l.ref)}</td><td>${esc(l.customer)}</td><td>${money(l.amount)}</td><td>${esc(l.status)}</td></tr>`).join("")}</tbody></table>`}else if(type==="customers"){title="Customer Directory";body=`<table><thead><tr><th>Name</th><th>Reference</th><th>Applications</th></tr></thead><tbody>${customers.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.ref)}</td><td>${loans.filter(l=>l.customer===c.name).length}</td></tr>`).join("")}</tbody></table>`}else if(type==="reviews"){title="Officer Review Activity";body=reviews.map(r=>`<p><b>${esc(r.ref)} — ${esc(r.stage)}</b><br>${esc(r.note)}<br><small>${esc(r.date)}</small></p>`).join("")||"<p>No review activity.</p>"}else{title="Document Checklist";body=docs.map(d=>`<p><b>${esc(d.ref)} — ${esc(d.name)}</b><br>${esc(d.type)} · ${esc(d.status)}</p>`).join("")||"<p>No checklist items.</p>"}$("reportPreview").innerHTML=`<div class="eyebrow">GRAMFIN AI · DEMONSTRATION REPORT</div><h2>${title}</h2><p class="muted">Generated ${new Date().toLocaleString("en-IN")}</p><div class="notice">FICTIONAL LOCAL DEMO DATA — NOT AN OFFICIAL BANK DOCUMENT</div>${body}<p class="muted">Generated on this device. No server verification performed.</p>`}
+function renderAll(){renderDashboard();renderCustomers();renderLoans();renderRisk();renderReviews();renderDocs();renderAnalytics();renderOfficer()}
+function modal(title,body){$("modalTitle").textContent=title;$("modalBody").innerHTML=body;$("modal").style.display="flex"}
+$("closeModal").onclick=()=>$("modal").style.display="none";
+$("addCustomerBtn").onclick=()=>modal("Add fictional customer",`<div class="field"><label>Display name</label><input id="newName" placeholder="Sample Person"></div><div class="field"><label>Reference</label><input id="newRef" placeholder="CUS-1004"></div><button class="btn" id="saveCustomer">Save customer</button>`);
+$("addLoanBtn").onclick=()=>modal("Add fictional application",`<div class="field"><label>Loan reference</label><input id="newLoanRef" placeholder="GF-1004"></div><div class="field"><label>Customer name</label><input id="newLoanCustomer" placeholder="Sample Person"></div><div class="field"><label>Amount (₹)</label><input id="newLoanAmount" type="number" min="1" placeholder="100000"></div><button class="btn" id="saveLoan">Save application</button>`);
+document.addEventListener("click",e=>{if(e.target.id==="saveCustomer"){let name=$("newName").value.trim(),ref=$("newRef").value.trim();if(!name||!ref)return alert("Enter both fields.");if(customers.some(c=>c.ref===ref))return alert("Reference already exists.");customers.push({name,ref});saveAll();logActivity("Added fictional customer "+ref);$("modal").style.display="none";renderAll()}if(e.target.id==="saveLoan"){let ref=$("newLoanRef").value.trim(),customer=$("newLoanCustomer").value.trim(),amount=Number($("newLoanAmount").value);if(!ref||!customer||amount<=0)return alert("Enter valid demo values.");if(loans.some(l=>l.ref===ref))return alert("Reference already exists.");loans.push({ref,customer,amount,status:"Pending"});saveAll();logActivity("Added fictional application "+ref);$("modal").style.display="none";renderAll()}});
+$("customerSearch").oninput=renderCustomers;$("loanSearch").oninput=renderLoans;$("loanFilter").onchange=renderLoans;
+$("runRisk").onclick=()=>{renderRisk();logActivity("Ran illustrative risk summary");renderDashboard()};
+$("calcEmi").onclick=()=>{let p=Number($("emiPrincipal").value),annual=Number($("emiRate").value),years=Number($("emiYears").value);if(p<=0||annual<0||years<=0)return $("emiResult").textContent="Enter valid positive amount and tenure.";let r=annual/1200,n=years*12,emi=r===0?p/n:p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);$("emiResult").innerHTML=`Estimated monthly EMI: <b>${money(emi)}</b><br>Total payment: ${money(emi*n)}<br>Estimated interest: ${money(emi*n-p)}<br><small class="muted">Illustrative estimate; lender fees and terms are not included.</small>`};
+$("calcCash").onclick=()=>{let i=Number($("cashIncome").value),e=Number($("cashExpenses").value),c=Number($("cashCommit").value);if(i<=0||e<0||c<0)return $("cashResult").textContent="Enter valid values.";let a=i-e-c;$("cashResult").innerHTML=`Remaining monthly amount: <b>${money(a)}</b><br>Expenses + commitments: ${((e+c)/i*100).toFixed(1)}% of entered income.<br><small class="muted">Not an eligibility decision.</small>`};
+const sampleEvents=[{id:"TX-101",label:"Routine purchase",amount:1250,rule:"No sample rule matched"},{id:"TX-102",label:"Large sample transfer",amount:85000,rule:"Amount exceeds the illustrative ₹50,000 threshold"},{id:"TX-103",label:"Repeated pattern",amount:2400,rule:"Pre-labelled repeated-pattern teaching example"},{id:"TX-104",label:"Usual subscription",amount:499,rule:"No sample rule matched"}];
+$("runFraudScan").onclick=()=>{let flagged=sampleEvents.filter(x=>x.amount>=50000||x.id==="TX-103");$("fraudMetrics").innerHTML=`<div class="card"><div class="metric">Sample events</div><div class="metricval">${sampleEvents.length}</div><div class="sub">Fictional examples</div></div><div class="card"><div class="metric">Alerts after scan</div><div class="metricval">${flagged.length}</div><div class="sub">Rule matches only</div></div><div class="card"><div class="metric">Rules evaluated</div><div class="metricval">2</div><div class="sub">Amount + sample pattern</div></div><div class="card"><div class="metric">Monitoring</div><div class="metricval" style="font-size:17px">Offline demo</div><div class="sub">No live connection</div></div>`;$("fraudOutput").innerHTML=`<p><b>${flagged.length} fictional events matched the sample rules.</b></p>`+flagged.map(x=>`<div class="activity"><div class="dot"></div><div><b>${esc(x.id)} · ${esc(x.label)}</b><small>${money(x.amount)} — ${esc(x.rule)}. A human would need to review context; an alert is not proof of fraud.</small></div></div>`).join("")+`<p class="muted">Fixed sample data only. No live transaction feed or account monitoring.</p>`;logActivity("Ran fictional fraud alert simulation");renderDashboard()};
+$("saveReview").onclick=()=>{let ref=$("reviewRef").value.trim(),note=$("reviewNote").value.trim();if(!ref||!note)return $("reviewMessage").textContent="Enter a reference and note.";reviews.push({ref,note,stage:$("reviewStage").value,date:new Date().toLocaleString("en-IN")});saveAll();logActivity("Saved review note for "+ref);$("reviewNote").value="";$("reviewMessage").textContent="Fictional review note saved to your cloud workspace.";renderAll()};
+$("addDoc").onclick=()=>{let ref=$("docRef").value.trim(),name=$("docName").value.trim();if(!ref||!name)return $("docMessage").textContent="Enter a reference and label.";docs.push({ref,name,type:$("docType").value,status:"Pending"});saveAll();logActivity("Added checklist item for "+ref);$("docName").value="";$("docMessage").textContent="Checklist item added.";renderAll()};
+$("refreshAnalytics").onclick=renderAnalytics;$("generateReport").onclick=generateReport;$("printReport").onclick=()=>{generateReport();window.print()};
+$("sendChat").onclick=()=>{let q=$("chatInput").value.trim();if(!q)return;let low=q.toLowerCase(),answer="I can help explain the demo workspace. Try asking about loans, customers, reports, EMI, documents or analytics.";if(low.includes("emi"))answer="Open Financial Calculators to estimate a monthly EMI using principal, annual rate and tenure.";else if(low.includes("loan"))answer="Open Loan Register to add fictional applications, search records and change demo statuses.";else if(low.includes("customer"))answer="Open Customer Directory to add and search fictional customer profiles.";else if(low.includes("report")||low.includes("pdf"))answer="Open Report Centre, choose a summary, generate its preview, then use Print / Save PDF.";else if(low.includes("risk")||low.includes("credit"))answer="Credit Risk Intelligence displays transparent amount-band labels only. It is not a credit score or lending recommendation.";else if(low.includes("document"))answer="Document Register stores checklist labels and status only; it does not upload or verify files.";else if(low.includes("analytics"))answer="Portfolio Analytics summarizes fictional records stored in this browser.";let box=$("chatMessages");box.innerHTML+=`<div class="activity"><div class="dot"></div><div><b>You</b><small>${esc(q)}</small></div></div><div class="activity"><div class="dot"></div><div><b>GRAMFIN Assistant</b><small>${esc(answer)}</small></div></div>`;$("chatInput").value="";box.scrollTop=box.scrollHeight};
+$("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("sendChat").click()});
+$("exportData").onclick=()=>{let data={customers,loans,reviews,docs,activity};let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="gramfin-workspace-backup.json";a.click();URL.revokeObjectURL(url);$("settingsMessage").textContent="Workspace backup export requested."};
+$("resetData").onclick=async()=>{if(!confirm("Reset all GRAMFIN fictional workspace records in your cloud account? This cannot be undone."))return;clearTimeout(cloudSaveTimer);customers=[];loans=[];reviews=[];docs=[];activity=[];renderAll();logActivity("Reset fictional workspace records");const saved=await persistCloudWorkspace();$("settingsMessage").textContent=saved?"Fictional workspace records were reset and saved to your cloud account.":"The local view was reset, but the cloud save failed. Check your connection and try again.";renderActivity();renderAudit()};
+
+const roleSelect=$("demoRole");if(roleSelect){roleSelect.value=localStorage.getItem("gramfin_demo_role")||"Administrator";roleSelect.onchange=()=>{localStorage.setItem("gramfin_demo_role",roleSelect.value);$("roleMessage").textContent=`Demo role set to ${roleSelect.value}. This is a display preference, not a security boundary.`;logActivity("Changed demo workspace role to "+roleSelect.value);renderDashboard()}}
+function renderInsights(){let total=loans.reduce((a,l)=>a+(Number(l.amount)||0),0),pending=loans.filter(l=>l.status==="Pending"||l.status==="Under Review").length,approved=loans.filter(l=>l.status==="Approved").length;$("insightMetrics").innerHTML=`<div class="card"><div class="metric">Listed applications</div><div class="metricval">${loans.length}</div></div><div class="card"><div class="metric">Pending / review</div><div class="metricval">${pending}</div></div><div class="card"><div class="metric">Approved demo entries</div><div class="metricval">${approved}</div></div><div class="card"><div class="metric">Listed amount total</div><div class="metricval">${money(total)}</div></div>`;let largest=loans.slice().sort((a,b)=>(Number(b.amount)||0)-(Number(a.amount)||0))[0];$("insightNotes").innerHTML=`<p>• ${pending} application(s) are marked pending or under review.</p><p>• ${customers.length} fictional customer profile(s) are stored in the cloud workspace.</p><p>• ${reviews.length} officer review note(s) and ${docs.length} checklist item(s) are recorded.</p><p>• ${largest?`Largest listed sample amount: ${money(largest.amount)} (${esc(largest.ref)}).`:'No application amounts are available yet.'}</p><p>All observations are descriptive calculations from fictional cloud workspace records. They do not assess people or recommend financial decisions.</p>`}
+function renderActivity(){let html=activity.map(a=>`<div class="activity"><div class="dot"></div><div><b>${esc(a.message)}</b><small>${esc(a.date)}</small></div></div>`).join("");$("activityTimeline").innerHTML=html||'<div class="empty">No activity recorded yet.</div>'}
+function renderNotifications(){let items=[];let pending=loans.filter(l=>l.status==="Pending"||l.status==="Under Review").length; if(pending)items.push(`${pending} fictional application(s) need a demo status review.`);let docsPending=docs.filter(d=>d.status==="Pending"||d.status==="Not Supplied").length;if(docsPending)items.push(`${docsPending} checklist item(s) are still pending or not supplied.`);if(!items.length)items.push("No pending demo reminders. Your local checklist is clear.");$("notificationList").innerHTML=items.map(x=>`<div class="activity"><div class="dot"></div><div><b>Workspace reminder</b><small>${esc(x)}</small></div></div>`).join("")+'<p class="muted">Reminder status is generated from fictional cloud workspace records.</p>'}
+function renderAudit(){ $("auditMetrics").innerHTML=`<div class="card"><div class="metric">Recorded actions</div><div class="metricval">${activity.length}</div></div><div class="card"><div class="metric">Local records</div><div class="metricval">${customers.length+loans.length+reviews.length+docs.length}</div></div><div class="card"><div class="metric">Server connection</div><div class="metricval" style="font-size:17px">Supabase</div></div><div class="card"><div class="metric">Access control</div><div class="metricval" style="font-size:14px">Verify in Supabase</div></div>`;$("auditChecks").innerHTML=['Fictional sample data guidance displayed','Supabase cloud storage for fictional workspace data','Row-level security must be verified in the Supabase dashboard; this page cannot confirm it','No live banking or payment connection','No document upload or verification','Human review required; automated indicators are not decisions'].map(x=>`<div>✓ ${esc(x)}</div>`).join("");$("auditTimeline").innerHTML=activity.map(a=>`<div class="activity"><div class="dot"></div><div><b>${esc(a.message)}</b><small>${esc(a.date)}</small></div></div>`).join("")||'<div class="empty">No audit entries.</div>'}
+function downloadText(filename,content,type){let blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+$("refreshInsights").onclick=renderInsights;$("refreshActivity").onclick=renderActivity;$("refreshNotifications").onclick=renderNotifications;
+$("exportAudit").onclick=()=>{let rows=[['Date','Action'],...activity.map(a=>[a.date,a.message])];let csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');downloadText('gramfin-demo-audit.csv',csv,'text/csv');logActivity('Exported fictional audit CSV');renderAudit()};
+$("profileButton").onclick=e=>{e.stopPropagation();let menu=$("profileMenu"),show=menu.style.display!=='block';menu.style.display=show?'block':'none';$("profileButton").setAttribute('aria-expanded',String(show))};
+document.addEventListener('click',e=>{if(!e.target.closest('#profileMenu')&&!e.target.closest('#profileButton')){$("profileMenu").style.display='none';$("profileButton").setAttribute('aria-expanded','false')}let b=e.target.closest('[data-profile]');if(b){$("profileMenu").style.display='none';if(b.dataset.profile==='security')alert('Security information: real sign-in, password management and server-side access control are not connected. Use fictional data only.');else go(b.dataset.profile)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$("profileMenu")){$("profileMenu").style.display='none';$("profileButton").setAttribute('aria-expanded','false')}});
+
+
+
+// FINAL WORKSPACE UPGRADES: cross-module search, validated backup restore and CSV exports.
+function csvCell(value){return '"'+String(value??'').replace(/"/g,'""')+'"'}
+function exportRowsCsv(filename,rows){
+  if(!rows.length){$('settingsMessage').textContent='There are no records to export yet.';return}
+  const keys=[...new Set(rows.flatMap(row=>Object.keys(row||{})))];
+  const csv=[keys.map(csvCell).join(','),...rows.map(row=>keys.map(k=>csvCell(row?.[k])).join(','))].join('\r\n');
+  downloadText(filename,'\uFEFF'+csv,'text/csv;charset=utf-8');
+  $('settingsMessage').textContent=filename+' exported.';
+}
+$('exportCustomersCsv').onclick=()=>exportRowsCsv('gramfin-customers.csv',customers);
+$('exportLoansCsv').onclick=()=>exportRowsCsv('gramfin-loans.csv',loans);
+$('importDataButton').onclick=()=>{$('importDataFile').click()};
+$('importDataFile').addEventListener('change',async event=>{
+  const file=event.target.files?.[0];if(!file)return;
+  try{
+    const parsed=JSON.parse(await file.text());
+    const required=['customers','loans','reviews','docs','activity'];
+    if(!parsed||typeof parsed!=='object'||required.some(k=>!Array.isArray(parsed[k])))throw new Error('This file is not a valid GRAMFIN workspace backup.');
+    if(!confirm('Restore this backup? It will replace the current fictional workspace records in your cloud account.'))return;
+    customers=parsed.customers;loans=parsed.loans;reviews=parsed.reviews;docs=parsed.docs;activity=parsed.activity;
+    renderAll();renderInsights();renderActivity();renderNotifications();renderAudit();
+    logActivity('Restored workspace from a JSON backup');
+    const saved=await persistCloudWorkspace();
+    $('settingsMessage').textContent=saved?'Backup restored and saved to your cloud workspace.':'Backup loaded on screen, but cloud save failed. Check connection and retry.';
+  }catch(error){$('settingsMessage').textContent='Restore failed: '+(error?.message||'Could not read this file.');}
+  finally{event.target.value=''}
+});
+function searchWorkspace(query){
+  const q=query.trim().toLowerCase();if(!q)return [];
+  const found=[];
+  const add=(type,page,primary,secondary)=>{if((String(primary??'')+' '+String(secondary??'')).toLowerCase().includes(q))found.push({type,page,primary:String(primary??''),secondary:String(secondary??'')})};
+  customers.forEach(x=>add('Customer','customers',x.name,x.ref));
+  loans.forEach(x=>add('Loan','loans',x.ref,(x.customer||'')+' '+(x.status||'')+' '+(x.amount??'')));
+  reviews.forEach(x=>add('Review','officer',x.ref,x.note));
+  docs.forEach(x=>add('Document checklist','documents',x.name,(x.ref||'')+' '+(x.status||'')));
+  activity.forEach(x=>add('Activity','activity',x.message,x.date));
+  return found.slice(0,12);
+}
+const globalSearch=$('globalSearch'),globalSearchResults=$('globalSearchResults');
+function renderGlobalSearch(){
+  if(!globalSearch||!globalSearchResults)return;
+  const q=globalSearch.value.trim();if(!q){globalSearchResults.style.display='none';globalSearchResults.innerHTML='';return;}
+  const matches=searchWorkspace(q);
+  globalSearchResults.innerHTML=matches.length?matches.map((x,i)=>`<button type="button" data-search-index="${i}"><b>${esc(x.primary||x.type)}</b><small>${esc(x.type)} · ${esc(x.secondary)}</small></button>`).join(''):'<div class="global-search-empty">No matching fictional records found.</div>';
+  globalSearchResults.style.display='block';
+  globalSearchResults._matches=matches;
+}
+if(globalSearch){
+  globalSearch.addEventListener('input',renderGlobalSearch);
+  globalSearch.addEventListener('keydown',event=>{
+    if(event.key==='Escape'){globalSearch.value='';globalSearchResults.style.display='none';globalSearch.blur();}
+    if(event.key==='Enter'){const first=globalSearchResults._matches?.[0];if(first){go(first.page);globalSearchResults.style.display='none';}}
+  });
+  globalSearchResults.addEventListener('click',event=>{
+    const button=event.target.closest('[data-search-index]');if(!button)return;
+    const item=globalSearchResults._matches?.[Number(button.dataset.searchIndex)];if(item)go(item.page);
+    globalSearchResults.style.display='none';globalSearch.value='';
+  });
+  document.addEventListener('click',event=>{if(!event.target.closest('.global-search-wrap'))globalSearchResults.style.display='none'});
+}
+document.addEventListener('keydown',event=>{
+  if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){
+    event.preventDefault();if(globalSearch){globalSearch.focus();globalSearch.select();}
+  }
+});
+
+</script>
+</body>
+</html>
