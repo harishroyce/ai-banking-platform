@@ -233,6 +233,301 @@ supabase.auth.onAuthStateChange((event,session)=>{
   if(error){$("authStatus").textContent="Sign-in check failed: "+error.message;return;}
   if(data.session?.user&&loadedUserId!==data.session.user.id){loadedUserId=data.session.user.id;await loadCloudWorkspace(data.session.user);}
 })();
+ 
+const supabase = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY,
+  {
+    auth: {
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: false,
+      flowType: "pkce"
+    }
+  }
+);
+
+let currentUser = null;
+let cloudReady = false;
+let cloudSaveTimer = null;
+let loadedUserId = null;
+
+function workspacePayload() {
+  return { customers, loans, reviews, docs, activity };
+}
+
+function setSyncStatus(message, isError = false) {
+  const el = $("syncStatus");
+  if (!el) return;
+  el.textContent = message;
+  el.style.borderColor = isError ? "#8b3a52" : "";
+  el.style.color = isError ? "#ff9caf" : "";
+}
+
+async function persistCloudWorkspace() {
+  if (!currentUser || !cloudReady) return false;
+
+  setSyncStatus("Saving…");
+
+  const { error } = await supabase
+    .from("workspace_data")
+    .upsert({
+      user_id: currentUser.id,
+      data: workspacePayload(),
+      updated_at: new Date().toISOString()
+    });
+
+  if (error) {
+    console.error("Cloud save failed:", error);
+    setSyncStatus("Save failed", true);
+    return false;
+  }
+
+  setSyncStatus("Cloud synced");
+  return true;
+}
+
+function scheduleCloudSave() {
+  if (!currentUser || !cloudReady) return;
+
+  setSyncStatus("Changes pending");
+  clearTimeout(cloudSaveTimer);
+
+  cloudSaveTimer = setTimeout(() => {
+    persistCloudWorkspace();
+  }, 500);
+}
+
+async function loadCloudWorkspace(user) {
+  cloudReady = false;
+  currentUser = user;
+
+  $("cloudAccount").textContent = user.email || "Signed in";
+
+  const { data, error } = await supabase
+    .from("workspace_data")
+    .select("data")
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  if (error) {
+    $("authStatus").textContent =
+      "Cloud workspace error: " + error.message;
+    return false;
+  }
+
+  if (data && data.data) {
+    const d = data.data;
+
+    customers = Array.isArray(d.customers) ? d.customers : [];
+    loans = Array.isArray(d.loans) ? d.loans : [];
+    reviews = Array.isArray(d.reviews) ? d.reviews : [];
+    docs = Array.isArray(d.docs) ? d.docs : [];
+    activity = Array.isArray(d.activity) ? d.activity : [];
+  } else {
+    const { error: saveError } = await supabase
+      .from("workspace_data")
+      .upsert({
+        user_id: user.id,
+        data: workspacePayload(),
+        updated_at: new Date().toISOString()
+      });
+
+    if (saveError) {
+      $("authStatus").textContent =
+        "Could not create workspace: " + saveError.message;
+      return false;
+    }
+  }
+
+  cloudReady = true;
+  setSyncStatus("Cloud synced");
+
+  $("authScreen").style.display = "none";
+  document.querySelector(".app").style.visibility = "visible";
+
+  renderAll();
+  renderInsights();
+  renderActivity();
+  renderNotifications();
+  renderAudit();
+
+  return true;
+}
+
+async function activateSession(user) {
+  if (!user || loadedUserId === user.id) return;
+
+  loadedUserId = user.id;
+
+  const success = await loadCloudWorkspace(user);
+
+  if (!success) {
+    loadedUserId = null;
+  }
+}
+
+// Request a magic sign-in link.
+$("sendMagicLink").addEventListener("click", async (event) => {
+  event.preventDefault();
+
+  const button = $("sendMagicLink");
+  const email = $("authEmail").value.trim();
+
+  if (!email) {
+    $("authStatus").textContent = "Enter your email address.";
+    return;
+  }
+
+  button.disabled = true;
+  $("authStatus").textContent = "Sending secure sign-in link…";
+
+  try {
+    const { error } = await supabase.auth.signInWithOtp({
+      email,
+      options: {
+        emailRedirectTo:
+          "https://harishroyce.github.io/ai-banking-platform/",
+        shouldCreateUser: true
+      }
+    });
+
+    $("authStatus").textContent = error
+      ? "Sign-in error: " + error.message
+      : "Sign-in link requested. Open the newest email in the same browser.";
+
+  } catch (err) {
+    $("authStatus").textContent =
+      "Sign-in error: " + (err.message || "Network error");
+  } finally {
+    button.disabled = false;
+  }
+});
+
+// Process the email callback before checking the session.
+async function initializeAuthentication() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const hash = new URLSearchParams(
+      window.location.hash.replace(/^#/, "")
+    );
+
+    const authError =
+      params.get("error_description") ||
+      params.get("error");
+
+    if (authError) {
+      $("authStatus").textContent =
+        "Email verification error: " + authError;
+      return;
+    }
+
+    const code = params.get("code");
+
+    if (code) {
+      $("authStatus").textContent =
+        "Verifying your secure sign-in…";
+
+      const { error } =
+        await supabase.auth.exchangeCodeForSession(code);
+
+      if (error) {
+        $("authStatus").textContent =
+          "Verification failed: " + error.message;
+        return;
+      }
+
+      window.history.replaceState(
+        {},
+        document.title,
+        window.location.pathname
+      );
+    } else if (
+      hash.get("access_token") &&
+      hash.get("refresh_token")
+    ) {
+      const { error } = await supabase.auth.setSession({
+        access_token: hash.get("access_token"),
+        refresh_token: hash.get("refresh_token")
+      });
+
+      if (error) {
+        $("authStatus").textContent =
+          "Session verification failed: " + error.message;
+        return;
+      }
+
+      window.history.replaceState(
+        {},
+        document.title,
+        window.location.pathname
+      );
+    }
+
+    const { data, error } =
+      await supabase.auth.getSession();
+
+    if (error) {
+      $("authStatus").textContent =
+        "Session error: " + error.message;
+      return;
+    }
+
+    if (data.session && data.session.user) {
+      await activateSession(data.session.user);
+    } else {
+      $("authStatus").textContent =
+        "No active session. Open the newest sign-in email in the same browser where you requested it.";
+    }
+
+  } catch (err) {
+    $("authStatus").textContent =
+      "Authentication error: " + (err.message || "Unknown error");
+  }
+}
+
+// Watch for successful authentication and sign-out.
+supabase.auth.onAuthStateChange((event, session) => {
+  if (
+    ["SIGNED_IN", "INITIAL_SESSION", "TOKEN_REFRESHED"].includes(event) &&
+    session?.user
+  ) {
+    setTimeout(() => {
+      activateSession(session.user);
+    }, 0);
+  }
+
+  if (event === "SIGNED_OUT") {
+    loadedUserId = null;
+    cloudReady = false;
+    currentUser = null;
+
+    $("authScreen").style.display = "grid";
+    document.querySelector(".app").style.visibility = "hidden";
+  }
+});
+
+// Sign out.
+$("signOutBtn").onclick = async () => {
+  cloudReady = false;
+  clearTimeout(cloudSaveTimer);
+
+  await supabase.auth.signOut();
+
+  currentUser = null;
+  loadedUserId = null;
+
+  setSyncStatus("Signed out");
+  $("cloudAccount").textContent = "";
+  $("authScreen").style.display = "grid";
+  document.querySelector(".app").style.visibility = "hidden";
+
+  $("authStatus").textContent = "You have signed out.";
+};
+
+// Start authentication.
+initializeAuthentication();
+
 const read=(key,fallback=[])=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
 const write=(key,value)=>{};
 const money=n=>"₹"+(Number(n)||0).toLocaleString("en-IN",{maximumFractionDigits:0});
